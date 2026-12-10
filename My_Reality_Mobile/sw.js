@@ -1,5 +1,5 @@
 // Service Worker — My Reality Mobile OS v8 (Network-First, strictement limité au dossier Mobile)
-const CACHE_NAME = 'my-reality-mobile-os-v9';
+const CACHE_NAME = 'my-reality-mobile-os-v10';
 const CORE_ASSETS = [
   './',
   './index.html',

@@ -763,16 +763,26 @@
   touch-action: pan-y;
 }
 
-/* ---------- HÔTE DU LOGICIEL PC RÉEL EN MODE PAYSAGE HORIZONTAL ORIGINAL ---------- */
+/* ---------- HÔTE DU LOGICIEL PC RÉEL EN PAYSAGE BORD À BORD (ÉCHELLE ANIMATION 1.0s SANS SACCADE) ---------- */
 .mros-module-stage.is-real-host {
+  position: absolute;
+  inset: 0;
   padding: 0 !important;
+  margin: 0 !important;
   background: #060913;
   overflow: hidden;
-  transform: translate3d(0, 20px, 0) scale(0.97);
+  contain: layout paint;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0) scale(0.965);
+  will-change: transform, opacity;
   transition:
-    opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0s linear 0.5s;
+    opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 1s;
 }
 
 .mros-module-stage.is-real-host.is-open {
@@ -781,13 +791,13 @@
   pointer-events: auto;
   transform: translate3d(0, 0, 0) scale(1);
   transition:
-    opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1),
     visibility 0s linear 0s;
 }
 
 /* Sur smartphone tenu encore en portrait lors de l'ouverture d'une page interne :
-   basculer immédiatement la scène en vrai PAYSAGE plein écran (rotation 90°) */
+   basculer la scène en vrai PAYSAGE bord à bord (rotation 90° GPU pure, 0 saccade) */
 .mros-module-stage.is-real-host.is-auto-rotated {
   position: fixed !important;
   top: 50% !important;
@@ -797,11 +807,11 @@
   width: var(--mros-vh, 100dvh) !important;
   height: var(--mros-vw, 100vw) !important;
   transform-origin: center center !important;
-  transform: translate(-50%, -50%) rotate(90deg) scale(0.96) !important;
+  transform: translate3d(-50%, -50%, 0) rotate(90deg) scale(0.965) !important;
 }
 
 .mros-module-stage.is-real-host.is-auto-rotated.is-open {
-  transform: translate(-50%, -50%) rotate(90deg) scale(1) !important;
+  transform: translate3d(-50%, -50%, 0) rotate(90deg) scale(1) !important;
 }
 
 .mros-real-app-frame {
@@ -814,26 +824,66 @@
   display: block;
   background: #060913;
   transform-origin: 0 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
-/* Masquer la fausse barre d'état & pilule Home quand une page interne est ouverte */
+/* LOGO MAISON CONTINU EN BAS À DROITE (RETOUR HOME PERMANENT SUR TOUTES LES PAGES) */
+.mros-floating-home-btn {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 95;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(232, 207, 160, 0.52);
+  background: linear-gradient(148deg, rgba(24, 24, 32, 0.9) 0%, rgba(6, 7, 12, 0.94) 100%);
+  color: #F6E2B8;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 232, 0.25),
+    0 6px 20px rgba(0, 0, 0, 0.78),
+    0 0 14px rgba(216, 190, 138, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.mros-floating-home-btn svg {
+  width: 19px;
+  height: 19px;
+  display: block;
+}
+
+.mros-floating-home-btn:hover {
+  border-color: rgba(246, 226, 184, 0.9);
+  color: #FFFFFF;
+}
+
+.mros-floating-home-btn:active {
+  transform: scale(0.92);
+}
+
+/* Plein écran bord à bord sans marge ni chevauchement quand une page interne est ouverte */
+.mros-device-shell.is-real-module-open {
+  padding: 0 !important;
+}
+
 .mros-device-shell.is-real-module-open .mros-statusbar,
 .mros-device-shell.is-real-module-open .mros-home-indicator,
 .mros-device-shell.is-real-module-open .mros-punchhole {
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.2s ease;
+  display: none !important;
 }
 
-/* Aperçu ordinateur (>= 768px) : le châssis smartphone pivote en PAYSAGE pour les pages internes */
+/* Aperçu ordinateur (>= 768px) : châssis paysage net sans animation de width/height (0 saccade) */
 @media (min-width: 768px) {
-  .mros-device-shell {
-    transition:
-      width 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-      height 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-      border-radius 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
   .mros-device-shell.is-real-landscape {
     width: min(1040px, calc(100vw - 44px)) !important;
     height: min(500px, calc(100vh - 76px)) !important;

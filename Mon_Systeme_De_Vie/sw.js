@@ -1,5 +1,5 @@
 // Service Worker pour My Reality • Chiron Cockpit (Network-First pour mises à jour instantanées)
-const CACHE_NAME = 'my-reality-chiron-v190';
+const CACHE_NAME = 'my-reality-chiron-v191';
 const ASSETS_TO_CACHE = [
   './',
   './00_TABLEAU_DE_BORD.html',

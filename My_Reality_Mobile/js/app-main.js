@@ -1,21 +1,19 @@
 // ==========================================================================
-// MY REALITY MOBILE OS v9 — DOUBLE MODE DISTINCT (HOME PORTRAIT + PAGES PAYSAGE)
-// 1. ACCUEIL HOME — FORMAT PORTRAIT STRICTEMENT VERROUILLÉ :
-//    - 10 catégories principales empilées verticalement à gauche
-//    - Vague pointillée verticale proche des catégories + son horloger TIC TIC TIC
-//    - Impossible de basculer le Home en paysage (orientation lock + garde OLED)
-// 2. PAGES INTERNES — FORMAT PAYSAGE HORIZONTAL PC ORIGINAL (ZERO RECONSTRUCTION) :
-//    - Ouvre le véritable logiciel PC (../Mon_Systeme_De_Vie/00_TABLEAU_DE_BORD.html)
-//    - Bascule automatiquement en paysage plein écran (verrouillage orientation
-//      landscape + auto-rotation 90° immédiate si téléphone encore vertical)
-//    - Rendu haute précision à 1280px de large proportionné à l'écran paysage :
-//      conserve 100 % des panneaux côte à côte, sidebars, tableaux et dashboards PC
+// MY REALITY MOBILE OS v10 — HOME PORTRAIT VERROUILLÉ + PAYSAGE PC BORD À BORD
+// - Accueil Home OLED strictement verrouillé en portrait + vague pointillée
+//   proche des catégories + son mécanique horloger TIC TIC TIC
+// - Pages internes en PAYSAGE PC BORD À BORD (visibilité totale 1520×770 min,
+//   épouse exactement les 4 bords du téléphone sans aucun rognage en bas/droite)
+// - Logo Maison flottant continu en bas à droite pour retourner au Home
+// - Transition GPU pure à échelle d'animation 1.0s (zéro saccade)
 // ==========================================================================
 (function (global) {
   'use strict';
 
   const REAL_APP_BASE_URL = '../Mon_Systeme_De_Vie/00_TABLEAU_DE_BORD.html?mobile=1&embed=1';
-  const VIRTUAL_PC_WIDTH = 1280;
+  // Gabarit minimal garanti pour afficher 100 % du PC (barre complète, sidebar, mini-cal, boutons)
+  const MIN_VIRTUAL_PC_W = 1520;
+  const MIN_VIRTUAL_PC_H = 770;
 
   const VALID_TARGETS = {
     agenda:    'agenda',
@@ -46,6 +44,7 @@
 
     const moduleStageEl = document.getElementById('mrosModuleStage');
     const realAppFrameEl = document.getElementById('mrosRealAppFrame');
+    const floatingHomeBtn = document.getElementById('mrosFloatingHomeBtn');
     const homeIndicatorEl = document.getElementById('mrosHomeIndicator');
     const toastHostEl = document.getElementById('mrosToastHost');
     const sbTasksPillEl = document.getElementById('mrosSbTasksPill');
@@ -56,6 +55,7 @@
     let iframeReady = false;
     let pendingNavTarget = null;
     let lastRealStats = null;
+    let openAnimToken = 0;
     let toastTimer = 0;
     let clockInterval = 0;
     let historyDepth = 0;
@@ -93,37 +93,37 @@
     }
 
     // ----------------------------------------------------------------------
-    // PROPORTIONNEMENT PAYSAGE HAUTE PRÉCISION DU LOGICIEL PC (1280px → ÉCRAN)
-    // Préserve 100 % des sidebars, colonnes et dashboards côte à côte (ZERO stacking)
+    // PROPORTIONNEMENT BORD À BORD (ÉPOUSE EXACTEMENT LES 4 BORDS DU TÉLÉPHONE
+    // TOUT EN GARANTISSANT >= 1520px DE LARGE ET >= 770px DE HAUT -> 0 ROGNAGE)
     // ----------------------------------------------------------------------
     function syncRealFrameScale(stageW, stageH) {
       if (!realAppFrameEl) return;
       const w = Math.max(320, stageW || 844);
       const h = Math.max(240, stageH || 390);
 
-      if (w >= VIRTUAL_PC_WIDTH) {
-        realAppFrameEl.style.width = '100%';
-        realAppFrameEl.style.height = '100%';
+      const scale = Math.min(1, w / MIN_VIRTUAL_PC_W, h / MIN_VIRTUAL_PC_H);
+      if (scale >= 0.999) {
+        realAppFrameEl.style.width = `${Math.round(w)}px`;
+        realAppFrameEl.style.height = `${Math.round(h)}px`;
         realAppFrameEl.style.transform = 'none';
         return;
       }
 
-      const scale = w / VIRTUAL_PC_WIDTH;
-      const virtualH = Math.ceil(h / scale);
-      realAppFrameEl.style.width = `${VIRTUAL_PC_WIDTH}px`;
+      const virtualW = Math.round(w / scale);
+      const virtualH = Math.round(h / scale);
+      realAppFrameEl.style.width = `${virtualW}px`;
       realAppFrameEl.style.height = `${virtualH}px`;
       realAppFrameEl.style.transform = `scale(${scale.toFixed(6)})`;
     }
 
     // ----------------------------------------------------------------------
-    // GESTION DES 2 MODES : HOME PORTRAIT VERROUILLÉ vs PAGES INTERNES PAYSAGE
+    // DOUBLE MODE : HOME PORTRAIT VERROUILLÉ vs PAGES INTERNES PAYSAGE BORD À BORD
     // ----------------------------------------------------------------------
     function syncDisplayMode() {
       const { vw, vh } = syncViewportMetrics();
       const onHome = !activeAppMeta;
 
       if (onHome) {
-        // MODE 1 : HOME STRICTEMENT VERROUILLÉ EN PORTRAIT
         lockOrientation('portrait-primary');
         if (deviceShellEl) deviceShellEl.classList.remove('is-real-landscape');
         if (moduleStageEl) moduleStageEl.classList.remove('is-auto-rotated');
@@ -138,7 +138,6 @@
         return;
       }
 
-      // MODE 2 : PAGES INTERNES EN FORMAT PAYSAGE HORIZONTAL ORIGINAL PC
       if (launcherViewEl) launcherViewEl.classList.remove('is-landscape-blocked');
       if (portraitGuardEl) portraitGuardEl.setAttribute('aria-hidden', 'true');
       if (deviceShellEl) deviceShellEl.classList.add('is-real-landscape');
@@ -154,15 +153,18 @@
         moduleStageEl.classList.toggle('is-auto-rotated', isPhoneStillPortrait);
       }
 
-      // Calculer les dimensions réelles de la scène paysage pour proportionner 1280px exactement
+      // Mesure exacte des bords réels disponibles (épouse 100 % des 4 bords)
       let stageW;
       let stageH;
       if (isPhoneStillPortrait) {
         stageW = vh;
         stageH = vw;
       } else if (vw >= 768 && vh > 540) {
-        stageW = Math.min(1040, vw - 44);
-        stageH = Math.min(500, vh - 76);
+        // Sur PC preview, mesurer le châssis réel (bordure 1.5px incluse)
+        const cw = moduleStageEl && moduleStageEl.clientWidth > 320 ? moduleStageEl.clientWidth : Math.min(1040, vw - 44) - 3;
+        const ch = moduleStageEl && moduleStageEl.clientHeight > 240 ? moduleStageEl.clientHeight : Math.min(500, vh - 76) - 3;
+        stageW = cw;
+        stageH = ch;
       } else {
         stageW = vw;
         stageH = vh;
@@ -241,22 +243,50 @@
       }
     }
 
+    // ----------------------------------------------------------------------
+    // OUVERTURE FLUIDE 1.0s GPU PURE (0 SACCADE) :
+    // 1. Gèle immédiatement la boucle rAF du Home
+    // 2. Prépare la géométrie paysage & la navigation avant le fondu GPU
+    // 3. Déclenche la transition GPU 1.0s sur le frame suivant sans aucun reflow
+    // ----------------------------------------------------------------------
     function openModule(appMeta, skipHistory) {
       if (!appMeta || !VALID_TARGETS[appMeta.id]) return;
 
+      openAnimToken += 1;
+      const token = openAnimToken;
       activeAppMeta = appMeta;
+
+      if (launcher) {
+        const we = typeof launcher.getWaveEngine === 'function' ? launcher.getWaveEngine() : null;
+        if (we && typeof we.freezeForTransition === 'function') we.freezeForTransition();
+        launcher.onHide();
+      }
+
       const { vw, vh } = syncViewportMetrics();
       if (vw <= 767 || vh <= 540) {
         requestImmersiveFullscreen();
       }
+
+      if (deviceShellEl) deviceShellEl.classList.add('is-real-module-open', 'is-real-landscape');
       syncDisplayMode();
       dispatchNavigateToRealApp(appMeta.id);
 
-      if (launcher) launcher.onHide();
-      if (deviceShellEl) deviceShellEl.classList.add('is-real-module-open');
       if (moduleStageEl) {
-        moduleStageEl.classList.add('is-real-host', 'is-open');
+        moduleStageEl.classList.add('is-real-host');
         moduleStageEl.setAttribute('aria-hidden', 'false');
+        const triggerOpen = () => {
+          if (token !== openAnimToken || !activeAppMeta) return;
+          syncDisplayMode();
+          moduleStageEl.classList.add('is-open');
+        };
+        if (typeof global.requestAnimationFrame === 'function') {
+          global.requestAnimationFrame(() => {
+            if (token !== openAnimToken || !activeAppMeta) return;
+            global.requestAnimationFrame(triggerOpen);
+          });
+        } else {
+          triggerOpen();
+        }
       }
 
       if (!skipHistory && global.history && global.history.pushState) {
@@ -276,6 +306,7 @@
 
     function closeModule(fromPopState) {
       if (!activeAppMeta) return;
+      openAnimToken += 1;
       activeAppMeta = null;
       pendingNavTarget = null;
 
@@ -301,6 +332,10 @@
     }
 
     function bindEvents() {
+      if (floatingHomeBtn) {
+        floatingHomeBtn.addEventListener('click', () => closeModule(false));
+      }
+
       if (realAppFrameEl) {
         realAppFrameEl.addEventListener('load', () => {
           setTimeout(() => {

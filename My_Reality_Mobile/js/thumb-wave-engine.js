@@ -810,11 +810,25 @@
       ensureLoop();
     }
 
+    // Coupe net la boucle rAF du Home pendant la transition paysage 1.0s (0 saccade)
+    function freezeForTransition() {
+      if (state.rafId && typeof global.cancelAnimationFrame === 'function') {
+        global.cancelAnimationFrame(state.rafId);
+      }
+      state.rafId = 0;
+      state.scrubbing = false;
+      state.confirming = false;
+      state.waveIntensity = 0;
+      state.targetWaveIntensity = 0;
+      if (launcherEl) launcherEl.classList.remove('is-scrubbing');
+    }
+
     return {
       setApps,
       setConfig,
       getConfig: () => Object.assign({}, config),
       resetToRest,
+      freezeForTransition,
       resize: applyFixedLeftLayout,
       beginScrub,
       moveScrub,

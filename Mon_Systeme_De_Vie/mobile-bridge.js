@@ -3,12 +3,10 @@
 // - S'exécute directement dans le logiciel PC réel (00_TABLEAU_DE_BORD.html)
 // - Sur PC (> 960px sans ?mobile=1) : 100 % INACTIF, zéro modification
 // - En mode mobile (?mobile=1 ou smartphone) :
-//     * Conserve 100 % de la disposition horizontale PC (sidebar gauche +
-//       barre corporate + panneaux/tableaux/colonnes côte à côte)
-//     * Injecte des contrôles compacts (← HOME · ☰) directement dans la barre
-//       corporate PC (zéro perte de hauteur verticale)
-//     * Relie le lanceur OLED Home aux vraies fonctions PC (switchTab,
+//     * Conserve 100 % de la barre supérieure et disposition horizontale PC
+//     * Relie le lanceur Home OLED aux vraies fonctions PC (switchTab,
 //       openCalendarGeneralTodo, openAiServicesPage, openCrmPage, etc.)
+//     * Synchronise les compteurs en temps réel avec le Home
 // ==========================================================================
 (function (global) {
   'use strict';
@@ -18,18 +16,15 @@
   const isEmbedded = params.get('embed') === '1' || (global.parent && global.parent !== global);
   const initialTab = params.get('tab') || '';
 
-  let inlineControlsEl = null;
-  let sbToggleBtnEl = null;
-
   function syncViewportHeight() {
     const vv = global.visualViewport;
-    const vh = Math.round((vv && vv.height) || global.innerHeight || 390);
+    const vh = Math.round((vv && vv.height) || global.innerHeight || 770);
     document.documentElement.style.setProperty('--mr-mob-vh', `${vh}px`);
   }
 
   function isMobileActive() {
-    const w = global.innerWidth || 1280;
-    const h = global.innerHeight || 800;
+    const w = global.innerWidth || 1440;
+    const h = global.innerHeight || 900;
     return forceMobile || w <= 960 || h <= 520;
   }
 
@@ -38,19 +33,6 @@
     document.documentElement.classList.toggle('mr-mobile-mode', active);
     document.documentElement.classList.toggle('mr-mobile-embedded', active && isEmbedded);
     if (active) syncViewportHeight();
-  }
-
-  function setSidebarCollapsed(collapsed) {
-    document.documentElement.classList.toggle('mr-mob-sb-collapsed', !!collapsed);
-    if (sbToggleBtnEl) {
-      sbToggleBtnEl.classList.toggle('is-collapsed', !!collapsed);
-      sbToggleBtnEl.setAttribute('aria-pressed', collapsed ? 'true' : 'false');
-    }
-  }
-
-  function toggleSidebarCollapse() {
-    const next = !document.documentElement.classList.contains('mr-mob-sb-collapsed');
-    setSidebarCollapsed(next);
   }
 
   function readRealStats() {
@@ -83,7 +65,6 @@
   function navigateToTarget(target) {
     const t = String(target || 'agenda').toLowerCase();
 
-    // Refermer d'abord les tiroirs ouverts si on change de destination
     if (t !== 'todo' && document.body.classList.contains('general-todo-open') && typeof global.closeCalendarGeneralTodo === 'function') {
       global.closeCalendarGeneralTodo();
     }
@@ -111,7 +92,7 @@
           global.toggleCalendarGeneralTodo();
         }
         pushStatsToParent();
-      }, 30);
+      }, 24);
     } else if (t === 'analytics') {
       if (typeof global.switchTab === 'function') global.switchTab('tab-analytics', true);
     } else if (t === 'outils') {
@@ -122,7 +103,7 @@
         } else if (typeof global.toggleAiServicesDrawer === 'function') {
           global.toggleAiServicesDrawer('software');
         }
-      }, 30);
+      }, 24);
     } else if (t === 'logiciels') {
       if (typeof global.openCrmPage === 'function') {
         global.openCrmPage();
@@ -137,46 +118,7 @@
       }
     }
 
-    setTimeout(pushStatsToParent, 90);
-  }
-
-  function injectInlineLandscapeControls() {
-    const corpNav = document.querySelector('.tabs-nav.corp-agenda-nav');
-    if (!corpNav || document.getElementById('mrMobInlineControls')) return;
-
-    inlineControlsEl = document.createElement('div');
-    inlineControlsEl.id = 'mrMobInlineControls';
-    inlineControlsEl.className = 'mr-mob-inline-controls';
-    inlineControlsEl.innerHTML = `
-      <button type="button" id="mrMobHomeBtn" class="mr-mob-home-btn" title="Retour à l'accueil Home portrait">
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="12.5 4.5 7 10 12.5 15.5"/>
-        </svg>
-        <span>HOME</span>
-      </button>
-      <button type="button" id="mrMobSbBtn" class="mr-mob-sb-btn" title="Afficher / Masquer la colonne latérale" aria-label="Afficher ou masquer la colonne latérale">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
-          <rect x="3" y="4" width="18" height="16" rx="2"/>
-          <line x1="9" y1="4" x2="9" y2="20"/>
-        </svg>
-      </button>
-    `;
-
-    corpNav.insertBefore(inlineControlsEl, corpNav.firstChild);
-
-    const homeBtn = document.getElementById('mrMobHomeBtn');
-    if (homeBtn) {
-      homeBtn.addEventListener('click', () => {
-        if (global.parent && global.parent !== global) {
-          try { global.parent.postMessage({ type: 'mros:returnHome' }, '*'); } catch (e) { }
-        }
-      });
-    }
-
-    sbToggleBtnEl = document.getElementById('mrMobSbBtn');
-    if (sbToggleBtnEl) {
-      sbToggleBtnEl.addEventListener('click', toggleSidebarCollapse);
-    }
+    setTimeout(pushStatsToParent, 80);
   }
 
   function setupMessagingAndObservers() {
@@ -203,13 +145,12 @@
 
   function boot() {
     syncMobileModeClass();
-    injectInlineLandscapeControls();
     setupMessagingAndObservers();
 
     if (initialTab) {
-      setTimeout(() => navigateToTarget(initialTab), 160);
+      setTimeout(() => navigateToTarget(initialTab), 140);
     } else {
-      setTimeout(pushStatsToParent, 160);
+      setTimeout(pushStatsToParent, 140);
     }
 
     if (isEmbedded && global.parent && global.parent !== global) {
@@ -219,8 +160,6 @@
 
   global.MyRealityMobileBridge = {
     navigateToTarget,
-    setSidebarCollapsed,
-    toggleSidebarCollapse,
     pushStatsToParent,
     isMobileActive
   };

@@ -114,7 +114,7 @@
         </div>
       </div>
 
-      <!-- CONTENEUR DU LOGICIEL PC RÉEL ADAPTÉ AU FORMAT MOBILE VERTICAL & TACTILE -->
+      <!-- CONTENEUR DU LOGICIEL PC RÉEL EN PAYSAGE BORD À BORD (ANIMATION 1.0s SANS SACCADE) -->
       <div id="mrosModuleStage" class="mros-module-stage is-real-host" aria-hidden="true">
         <iframe
           id="mrosRealAppFrame"
@@ -122,6 +122,20 @@
           title="My Reality — Logiciel complet adapté mobile"
           allow="autoplay; clipboard-read; clipboard-write"
         ></iframe>
+        <!-- Logo maison continu en bas à droite pour revenir au Home -->
+        <button
+          type="button"
+          id="mrosFloatingHomeBtn"
+          class="mros-floating-home-btn"
+          title="Retour à l'accueil Home"
+          aria-label="Retour à l'accueil Home"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3.5 10.8L12 3.8l8.5 7"/>
+            <path d="M5.8 9.6V19.5a1 1 0 0 0 1 1h10.4a1 1 0 0 0 1-1V9.6"/>
+            <path d="M9.8 20.5v-5.6h4.4v5.6"/>
+          </svg>
+        </button>
       </div>
 
       <!-- FEUILLE MODALE / BOTTOM SHEET MONOCHROME -->
