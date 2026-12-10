@@ -1,0 +1,2549 @@
+/* ==========================================================================
+   MY REALITY · MISSION DE VIE — MANUSCRIT SACRÉ HORIZONTAL & FIXE
+   Palette & esthétique directement inspirées des planches sacrées :
+   · Sanctuaire Obsidienne & Or Antique (#0A0908 · #D4B370 · #F2DFAF)
+   · Feuillets de lecture Parchemin Sacré (#F4ECE0 · #ECE1CD · encre #211B14)
+   · Typographie divine & lisible : Cinzel · Cormorant Garamond · EB Garamond
+   · Architecture HORIZONTALE FIXE : 8 Bulles horizontales fixes en haut,
+     double-page horizontale fixe au centre, navigation ‹ / › fixe en bas
+   · Zéro backdrop-filter · Zéro transition: all
+   ========================================================================== */
+
+/* Carte vitrine dans Programmes & Protocoles Guidés */
+.dp-program-tile.is-mission-vie {
+    background: linear-gradient(155deg, #17140f 0%, #0e0c09 58%, #1d170e 100%) !important;
+    border: 1px solid rgba(212, 179, 112, 0.48) !important;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(242, 223, 175, 0.16) !important;
+}
+
+.dp-program-tile.is-mission-vie:hover {
+    border-color: rgba(242, 223, 175, 0.85) !important;
+}
+
+.dp-program-tile.is-mission-vie .dp-pt-title {
+    font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif !important;
+    letter-spacing: 0.02em;
+    color: #f6ead2 !important;
+}
+
+.dp-program-tile.is-mission-vie .dp-pt-badge {
+    background: rgba(212, 179, 112, 0.15) !important;
+    color: #f2dfaf !important;
+    border: 1px solid rgba(212, 179, 112, 0.36) !important;
+    font-family: 'Cinzel', Georgia, serif !important;
+}
+
+.dp-program-tile.is-mission-vie .dp-pt-cta {
+    color: #e8ce96 !important;
+}
+
+/* Verrouillage fixe du conteneur quand Mission de Vie est ouvert */
+#tab-programs:has(.mv-shell.is-fixed-horizontal) {
+    overflow: hidden !important;
+    padding: 0 !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+#tab-programs:has(.mv-shell.is-fixed-horizontal) #devPersoProgramsMount {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Échange des deux barres en mode Mission de Vie :
+   · Barre compacte Mission de Vie (46px) EN HAUT
+   · Barre My Reality | Programmes & Protocoles (38px) EN BAS */
+body.mr-app-fullscreen:has(.mv-shell.is-fixed-horizontal) .app-main-content {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+body.mr-app-fullscreen:has(.mv-shell.is-fixed-horizontal) main {
+    order: 1 !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+}
+
+body.mr-app-fullscreen:has(.mv-shell.is-fixed-horizontal) #mrFullscreenBar {
+    order: 2 !important;
+    border-bottom: none !important;
+    border-top: 1px solid #26444b !important;
+}
+
+/* ---------- VARIABLES DU MANUSCRIT SACRÉ ---------- */
+.mv-shell,
+.mv-portal {
+    --mv-void: #0a0908;
+    --mv-obsidian: #12100d;
+    --mv-obsidian-soft: #1a1712;
+    --mv-gold: #d4b370;
+    --mv-gold-bright: #f2dfaf;
+    --mv-gold-deep: #8c6a32;
+    --mv-ivory: #f2ead8;
+    --mv-ivory-soft: #c5b9a3;
+    --mv-ivory-muted: #8b7f6c;
+
+    --mv-parchment: #f4ece0;
+    --mv-parchment-2: #ece1cd;
+    --mv-parchment-border: #d4c3a3;
+    --mv-ink: #211b14;
+    --mv-ink-soft: #4c4032;
+    --mv-ink-muted: #7a6a54;
+
+    --mv-font-display: 'Cinzel', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+    --mv-font-poetic: 'Cormorant Garamond', Georgia, serif;
+    --mv-font-book: 'EB Garamond', 'Garamond', Georgia, serif;
+
+    color: var(--mv-ivory);
+    font-family: var(--mv-font-book);
+}
+
+.mv-shell.is-fixed-horizontal {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    max-height: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background:
+        radial-gradient(ellipse 72% 38% at 50% 0%, rgba(212, 179, 112, 0.11) 0%, rgba(140, 106, 50, 0.03) 44%, transparent 74%),
+        linear-gradient(180deg, #0c0b09 0%, #080706 100%);
+}
+
+.mv-shell *,
+.mv-portal * {
+    box-sizing: border-box;
+    scrollbar-width: thin !important;
+    scrollbar-color: rgba(140, 106, 50, 0.42) transparent !important;
+}
+
+/* ---------- 1. SCÈNE CENTRALE HORIZONTALE FIXE (PLEINE HAUTEUR) ---------- */
+.mv-stage-viewport {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 18px;
+    max-width: 1440px;
+    width: 100%;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+@media (max-width: 900px) {
+    .mv-stage-viewport {
+        grid-template-columns: 1fr;
+        padding: 10px 12px;
+    }
+    .mv-side-arrow {
+        display: none !important;
+    }
+}
+
+.mv-side-arrow {
+    width: 40px;
+    height: 68px;
+    border-radius: 999px;
+    border: 1px solid rgba(212, 179, 112, 0.28);
+    background: rgba(20, 17, 13, 0.88);
+    color: var(--mv-gold-bright);
+    font-family: var(--mv-font-display);
+    font-size: 1.8rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.mv-side-arrow:hover:not(:disabled) {
+    background: rgba(212, 179, 112, 0.2);
+    border-color: var(--mv-gold-bright);
+}
+
+.mv-side-arrow:disabled {
+    opacity: 0.22;
+    cursor: default;
+}
+
+.mv-stage-book {
+    height: 100%;
+    min-height: 0;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+}
+
+/* Double-page horizontale fixe */
+.mv-spread {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+}
+
+.mv-spread.is-dual {
+    display: grid;
+    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+    gap: 18px;
+}
+
+@media (max-width: 980px) {
+    .mv-spread.is-dual {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+    }
+}
+
+.mv-spread.is-wide {
+    display: flex;
+}
+
+.mv-pane {
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-right: 4px;
+}
+
+.mv-pane-full {
+    width: 100%;
+    justify-content: safe center;
+}
+
+/* ---------- 2. BARRE UNIQUE COMPACTE FIXE EN HAUT (46PX EXACT) ---------- */
+.mv-fixed-bottom {
+    order: -1;
+    position: relative;
+    flex: 0 0 46px;
+    height: 46px;
+    padding: 0 14px;
+    background: linear-gradient(180deg, #14110d 0%, #0e0c09 100%);
+    border-top: none;
+    border-bottom: 1px solid rgba(212, 179, 112, 0.24);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    z-index: 15;
+}
+
+.mv-dock-progress {
+    position: absolute;
+    top: auto;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: transparent;
+    pointer-events: none;
+}
+
+.mv-dock-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #8c6a32 0%, #f2dfaf 100%);
+    transition: width 0.25s ease;
+}
+
+.mv-dock-left,
+.mv-dock-center,
+.mv-dock-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.mv-dock-left,
+.mv-dock-right {
+    flex-shrink: 0;
+}
+
+.mv-dock-center {
+    flex: 1 1 auto;
+    justify-content: center;
+    gap: 10px;
+    overflow: visible;
+}
+
+.mv-dock-bubbles {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.mv-dbubble {
+    height: 28px;
+    min-width: 28px;
+    padding: 0 4px;
+    border-radius: 999px;
+    border: 1px solid rgba(212, 179, 112, 0.24);
+    background: rgba(24, 20, 15, 0.9);
+    color: var(--mv-ivory-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    font-family: var(--mv-font-display);
+    font-size: 0.66rem;
+    font-weight: 600;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.mv-dbubble:hover {
+    border-color: var(--mv-gold);
+    color: var(--mv-gold-bright);
+}
+
+.mv-dbubble.is-done:not(.is-active) {
+    border-color: rgba(212, 179, 112, 0.45);
+    background: rgba(212, 179, 112, 0.14);
+    color: var(--mv-gold-bright);
+}
+
+.mv-dbubble.is-active {
+    padding: 0 11px 0 4px;
+    background: linear-gradient(135deg, rgba(212, 179, 112, 0.24) 0%, rgba(140, 106, 50, 0.12) 100%);
+    border-color: rgba(242, 223, 175, 0.78);
+    color: #faf2e1;
+}
+
+.mv-dbubble-num {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--mv-gold);
+}
+
+.mv-dbubble.is-active .mv-dbubble-num {
+    background: linear-gradient(135deg, #f2dfaf 0%, #c8a055 100%);
+    color: #161108;
+}
+
+.mv-dbubble-name {
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+}
+
+.mv-dock-sep {
+    width: 1px;
+    height: 18px;
+    background: rgba(212, 179, 112, 0.28);
+    flex-shrink: 0;
+}
+
+.mv-dock-pages {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+}
+
+.mv-dpage {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid rgba(212, 179, 112, 0.24);
+    background: transparent;
+    color: var(--mv-ivory-muted);
+    font-family: var(--mv-font-display);
+    font-size: 0.63rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.mv-dpage:hover {
+    border-color: var(--mv-gold);
+    color: var(--mv-gold-bright);
+}
+
+.mv-dpage.is-visited:not(.is-active) {
+    background: rgba(212, 179, 112, 0.12);
+    color: var(--mv-gold);
+}
+
+.mv-dpage.is-active {
+    background: var(--mv-parchment);
+    border-color: var(--mv-gold-bright);
+    color: var(--mv-ink);
+    font-weight: 700;
+}
+
+.mv-dock-curpage {
+    margin-left: 5px;
+    font-family: var(--mv-font-poetic);
+    font-style: italic;
+    font-size: 0.96rem;
+    color: var(--mv-ivory-soft);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 175px;
+}
+
+@media (max-width: 1220px) {
+    .mv-dock-curpage {
+        display: none;
+    }
+}
+
+.mv-dock-stat {
+    font-family: var(--mv-font-display);
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(212, 179, 112, 0.22);
+    color: var(--mv-gold-bright);
+    white-space: nowrap;
+}
+
+.mv-dock-pill {
+    height: 28px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(212, 179, 112, 0.28);
+    background: rgba(212, 179, 112, 0.07);
+    color: var(--mv-ivory);
+    font-family: var(--mv-font-display);
+    font-size: 0.63rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.mv-dock-pill:hover {
+    background: rgba(212, 179, 112, 0.18);
+    border-color: var(--mv-gold-bright);
+    color: #ffffff;
+}
+
+.mv-dock-pill.is-gold-soft {
+    background: rgba(212, 179, 112, 0.15);
+    border-color: rgba(212, 179, 112, 0.45);
+    color: var(--mv-gold-bright);
+}
+
+.mv-dock-pill.is-gold {
+    background: linear-gradient(135deg, #f2dfaf 0%, #c8a055 100%);
+    border-color: #f4e2b8;
+    color: #161108;
+    font-weight: 700;
+}
+
+.mv-dock-pill.is-gold:hover {
+    background: linear-gradient(135deg, #faecc7 0%, #d8b36a 100%);
+    color: #0e0b05;
+}
+
+.mv-dock-ico {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(212, 179, 112, 0.28);
+    background: rgba(212, 179, 112, 0.07);
+    color: var(--mv-gold-bright);
+    font-family: var(--mv-font-display);
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.mv-dock-ico:hover:not(:disabled) {
+    background: rgba(212, 179, 112, 0.2);
+    border-color: var(--mv-gold-bright);
+}
+
+.mv-dock-ico:disabled {
+    opacity: 0.24;
+    cursor: default;
+}
+
+.mv-dock-ico.is-done {
+    background: rgba(212, 179, 112, 0.26);
+    border-color: var(--mv-gold);
+}
+
+/* Infobulles vers le bas pour les éléments compacts de la barre haute */
+.mv-tip {
+    position: relative;
+}
+
+.mv-tip:hover::after {
+    content: attr(data-tip);
+    position: absolute;
+    top: calc(100% + 9px);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 5px 10px;
+    border-radius: 7px;
+    background: #16130e;
+    border: 1px solid rgba(212, 179, 112, 0.48);
+    color: #f6ead2;
+    font-family: var(--mv-font-book);
+    font-size: 0.84rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65);
+    z-index: 40;
+}
+
+.mv-dock-left .mv-tip:first-child:hover::after {
+    left: 0;
+    transform: none;
+}
+
+.mv-dock-right .mv-tip:last-child:hover::after {
+    left: auto;
+    right: 0;
+    transform: none;
+}
+
+/* ---------- FRONTISPICE & MINI-EN-TÊTE ---------- */
+.mv-hero.is-compact {
+    padding: 18px 22px;
+    border-radius: 13px;
+    background:
+        radial-gradient(ellipse 75% 65% at 50% 0%, rgba(212, 179, 112, 0.15) 0%, transparent 72%),
+        linear-gradient(180deg, #15120e 0%, #0e0c09 100%);
+    border: 1px solid rgba(212, 179, 112, 0.34);
+    text-align: center;
+}
+
+.mv-hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.mv-hero-kicker {
+    font-family: var(--mv-font-display);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mv-gold);
+}
+
+.mv-done-badge {
+    font-family: var(--mv-font-display);
+    font-size: 0.6rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(212, 179, 112, 0.18);
+    border: 1px solid rgba(212, 179, 112, 0.45);
+    color: var(--mv-gold-bright);
+}
+
+.mv-hero-title {
+    margin: 0 0 10px;
+    font-family: var(--mv-font-display);
+    font-size: clamp(1.18rem, 1.8vw, 1.55rem);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    line-height: 1.24;
+    color: #faf2e1;
+}
+
+.mv-epigraph {
+    margin: 0 auto;
+    padding: 9px 14px;
+    border-radius: 8px;
+    background: rgba(212, 179, 112, 0.06);
+    border: 1px solid rgba(212, 179, 112, 0.22);
+    font-family: var(--mv-font-poetic);
+    font-style: italic;
+    font-size: 1.12rem;
+    line-height: 1.4;
+    color: var(--mv-gold-bright);
+}
+
+.mv-folio-minihead {
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #14110d 0%, #0e0c09 100%);
+    border: 1px solid rgba(212, 179, 112, 0.26);
+    text-align: center;
+}
+
+.mv-minihead-kicker {
+    display: block;
+    font-family: var(--mv-font-display);
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mv-gold);
+    margin-bottom: 4px;
+}
+
+.mv-minihead-title {
+    margin: 0 0 3px;
+    font-family: var(--mv-font-display);
+    font-size: 1.22rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #faf2e1;
+}
+
+.mv-minihead-sub {
+    margin: 0;
+    font-family: var(--mv-font-poetic);
+    font-style: italic;
+    font-size: 1.04rem;
+    color: var(--mv-ivory-soft);
+}
+
+/* ---------- PLANCHES D'ART & SCHÉMAS GRAVÉS ---------- */
+.mv-art-plate {
+    margin: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.mv-art-plate.is-obsidian-art {
+    background: #0b0a08;
+    border: 1px solid rgba(212, 179, 112, 0.34);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.mv-art-img-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9.2;
+    overflow: hidden;
+    background: #080706;
+}
+
+.mv-art-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.mv-art-vignette {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10, 9, 8, 0.08) 0%, rgba(10, 9, 8, 0) 45%, rgba(10, 9, 8, 0.75) 100%);
+    pointer-events: none;
+}
+
+.mv-art-overlay-verse {
+    position: absolute;
+    left: 20px;
+    bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.92);
+}
+
+.mv-art-overlay-verse span {
+    font-family: var(--mv-font-display);
+    font-size: 0.88rem;
+    letter-spacing: 0.1em;
+    color: #f4ead7;
+}
+
+.mv-art-overlay-verse em {
+    font-family: var(--mv-font-poetic);
+    font-style: italic;
+    font-size: 1.28rem;
+    color: var(--mv-gold-bright);
+}
+
+.mv-art-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 14px;
+    background: #110f0c;
+    border-top: 1px solid rgba(212, 179, 112, 0.18);
+}
+
+.mv-art-num {
+    font-family: var(--mv-font-display);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--mv-gold);
+}
+
+.mv-art-label {
+    font-family: var(--mv-font-poetic);
+    font-style: italic;
+    font-size: 0.94rem;
+    color: var(--mv-ivory-soft);
+}
+
+.mv-art-plate.is-parchment-plate {
+    background: linear-gradient(180deg, #f5eee0 0%, #ede3cf 100%);
+    border: 1px solid #d2bf9b;
+    padding: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34);
+}
+
+.mv-art-plate.is-obsidian-plate {
+    background: linear-gradient(180deg, #13110d 0%, #0b0a08 100%);
+    border: 1px solid rgba(212, 179, 112, 0.32);
+    padding: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.mv-plate-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ---------- FEUILLETS DE LECTURE SUR PARCHEMIN SACRÉ ---------- */
+.mv-parchment-folio {
+    position: relative;
+    padding: 26px 32px 28px;
+    border-radius: 12px;
+    background:
+        radial-gradient(ellipse 90% 45% at 50% 0%, #fbf7ee 0%, transparent 72%),
+        linear-gradient(180deg, var(--mv-parchment) 0%, var(--mv-parchment-2) 100%);
+    border: 1px solid var(--mv-parchment-border);
+    box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.38),
+        inset 0 0 0 5px rgba(244, 236, 224, 0.65),
+        inset 0 0 0 6px rgba(140, 106, 50, 0.22);
+    color: var(--mv-ink);
+    flex: 1 0 auto;
+}
+
+.mv-folio-corner-orn {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    color: rgba(140, 106, 50, 0.45);
+    font-size: 0.88rem;
+    pointer-events: none;
+}
+
+.mv-reading-eyebrow {
+    display: block;
+    font-family: var(--mv-font-display);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mv-gold-deep);
+    margin-bottom: 6px;
+}
+
+.mv-reading-heading {
+    margin: 0 0 12px;
+    font-family: var(--mv-font-display);
+    font-size: 1.24rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    line-height: 1.3;
+    color: var(--mv-ink);
+}
+
+.mv-reading-rule {
+    width: 66px;
+    height: 1.5px;
+    background: linear-gradient(90deg, var(--mv-gold-deep), transparent);
+    margin-bottom: 16px;
+}
+
+.mv-reading-p {
+    margin: 0 0 14px;
+    font-family: var(--mv-font-book);
+    font-size: 1.15rem;
+    line-height: 1.78;
+    color: #251f17;
+    text-align: left;
+}
+
+.mv-reading-p:last-child {
+    margin-bottom: 0;
+}
+
+.mv-reading-p.is-dropcap::first-letter {
+    float: left;
+    font-family: var(--mv-font-display);
+    font-size: 2.7rem;
+    line-height: 0.85;
+    padding: 4px 6px 0 0;
+    color: var(--mv-gold-deep);
+    font-weight: 600;
+}
+
+/* Verset contemplatif */
+.mv-verse-band {
+    padding: 16px 20px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #14110d 0%, #0e0c09 100%);
+    border: 1px solid rgba(212, 179, 112, 0.28);
+    text-align: center;
+}
+
+.mv-verse-star {
+    display: block;
+    color: var(--mv-gold);
+    margin-bottom: 5px;
+    font-size: 0.82rem;
+}
+
+.mv-verse-band p {
+    margin: 0;
+    font-family: var(--mv-font-poetic);
+    font-style: italic;
+    font-size: 1.16rem;
+    line-height: 1.48;
+    color: var(--mv-gold-bright);
+}
+
+/* ---------- TABLE GRAVÉE DES 15 LOIS SPIRITUELLES (3 COLONNES HORIZONTALES) ---------- */
+.mv-parchment-tablet {
+    padding: 22px 24px 20px;
+    border-radius: 12px;
+    background:
+        radial-gradient(ellipse 85% 40% at 50% 0%, #fbf7ee 0%, transparent 72%),
+        linear-gradient(180deg, #f3ead9 0%, #e9ddc7 100%);
+    border: 1px solid #cdb993;
+    box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.42),
+        inset 0 0 0 5px rgba(244, 236, 224, 0.6),
+        inset 0 0 0 6px rgba(140, 106, 50, 0.28);
+    color: var(--mv-ink);
+}
+
+.mv-tablet-header {
+    text-align: center;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(140, 106, 50, 0.26);
+}
+
+.mv-tablet-ornament {
+    display: inline-block;
+    color: var(--mv-gold-deep);
+    font-size: 0.82rem;
+    margin-bottom: 2px;
+}
+
+.mv-tablet-title {
+    margin: 0 0 4px;
+    font-family: var(--mv-font-display);
+    font-size: 1.42rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--mv-ink);
+}
+
+.mv-tablet-sub {
+    margin: 0;
+    font-family: var(--mv-font-poetic);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--mv-ink-soft);
+}
+
+.mv-codex-grid.is-horizontal-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+@media (max-width: 1020px) {
+    .mv-codex-grid.is-horizontal-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.mv-law-card {
+    text-align: left;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(140, 106, 50, 0.28);
+    background: rgba(252, 248, 240, 0.74);
+    color: var(--mv-ink);
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.mv-law-card:hover {
+    border-color: var(--mv-gold-deep);
+    background: #ffffff;
+}
+
+.mv-law-icon-box {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(140, 106, 50, 0.1);
+    border: 1px solid rgba(140, 106, 50, 0.3);
+    color: var(--mv-ink);
+}
+
+.mv-law-svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
+.mv-law-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.mv-law-top {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-bottom: 2px;
+}
+
+.mv-law-num {
+    font-family: var(--mv-font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--mv-gold-deep);
+}
+
+.mv-law-title {
+    margin: 0;
+    font-family: var(--mv-font-display);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--mv-ink);
+}
+
+.mv-law-core {
+    margin: 0;
+    font-family: var(--mv-font-book);
+    font-size: 0.88rem;
+    line-height: 1.38;
+    color: var(--mv-ink-soft);
+}
+
+/* Familles de lois */
+.mv-families-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mv-family-block {
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, var(--mv-parchment) 0%, var(--mv-parchment-2) 100%);
+    border: 1px solid var(--mv-parchment-border);
+    color: var(--mv-ink);
+}
+
+.mv-family-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.mv-family-roman {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mv-font-display);
+    font-size: 0.76rem;
+    font-weight: 700;
+    background: var(--mv-ink);
+    color: var(--mv-gold-bright);
+    flex-shrink: 0;
+}
+
+.mv-family-head h4 {
+    margin: 0;
+    font-family: var(--mv-font-display);
+    font-size: 0.88rem;
+    color: var(--mv-ink);
+}
+
+.mv-family-head p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--mv-ink-soft);
+}
+
+.mv-family-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.mv-family-chip {
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(140, 106, 50, 0.34);
+    background: rgba(255, 252, 245, 0.8);
+    color: var(--mv-ink);
+    font-family: var(--mv-font-book);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.mv-family-chip:hover {
+    background: var(--mv-ink);
+    color: var(--mv-gold-bright);
+    border-color: var(--mv-ink);
+}
+
+.mv-family-chip span {
+    font-family: var(--mv-font-display);
+    font-size: 0.68rem;
+    color: var(--mv-gold-deep);
+    margin-right: 4px;
+}
+
+.mv-family-chip:hover span {
+    color: var(--mv-gold);
+}
+
+/* ---------- SANCTUAIRE OBSIDIENNE (OBSERVATEUR & RAPPELS) ---------- */
+.mv-widget-card.is-obsidian-sanctuary {
+    padding: 22px 24px;
+    border-radius: 13px;
+    background: linear-gradient(180deg, #14110d 0%, #0d0b09 100%);
+    border: 1px solid rgba(212, 179, 112, 0.34);
+}
+
+.mv-widget-eyebrow {
+    display: block;
+    font-family: var(--mv-font-display);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mv-gold);
+    margin-bottom: 5px;
+}
+
+.mv-widget-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.mv-widget-head h4,
+.mv-widget-card h4 {
+    margin: 0;
+    font-family: var(--mv-font-display);
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: #faf2e1;
+}
+
+.mv-widget-desc {
+    margin: 0 0 14px;
+    font-size: 1.06rem;
+    line-height: 1.65;
+    color: var(--mv-ivory-soft);
+}
+
+.mv-obs-clock {
+    min-width: 68px;
+    height: 44px;
+    padding: 0 12px;
+    border-radius: 10px;
+    background: rgba(212, 179, 112, 0.12);
+    border: 1px solid rgba(212, 179, 112, 0.44);
+    color: var(--mv-gold-bright);
+    font-family: var(--mv-font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mv-obs-bar-track {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    margin-bottom: 14px;
+}
+
+.mv-obs-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #8c6a32 0%, #f2dfaf 100%);
+    transition: width 0.3s ease;
+}
+
+.mv-widget-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* ---------- EXPLORATEURS ---------- */
+.mv-explorers-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mv-group-label {
+    font-family: var(--mv-font-display);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mv-gold);
+}
+
+.mv-explorer-card {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(212, 179, 112, 0.34);
+    background: linear-gradient(135deg, #16130e 0%, #0f0d0a 100%);
+    color: var(--mv-ivory);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.mv-explorer-card:hover {
+    border-color: var(--mv-gold-bright);
+    background: linear-gradient(135deg, #1d1811 0%, #14110c 100%);
+}
+
+.mv-explorer-badge {
+    display: inline-block;
+    font-family: var(--mv-font-display);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--mv-gold);
+    margin-bottom: 4px;
+}
+
+.mv-explorer-main h4 {
+    margin: 0 0 4px;
+    font-family: var(--mv-font-display);
+    font-size: 0.98rem;
+    color: #faf2e1;
+}
+
+.mv-explorer-main p {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.5;
+    color: var(--mv-ivory-soft);
+}
+
+.mv-explorer-cta {
+    flex-shrink: 0;
+    font-family: var(--mv-font-display);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(212, 179, 112, 0.14);
+    border: 1px solid rgba(212, 179, 112, 0.42);
+    color: var(--mv-gold-bright);
+}
+
+.mv-chosen-keys {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 8px;
+}
+
+.mv-chosen-pill {
+    font-size: 0.84rem;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(212, 179, 112, 0.18);
+    border: 1px solid rgba(212, 179, 112, 0.44);
+    color: var(--mv-gold-bright);
+}
+
+/* ---------- 2 FEUILLES DU SAUT QUANTIQUE (CÔTE À CÔTE HORIZONTAL) ---------- */
+.mv-quantum-horizontal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    height: 100%;
+}
+
+@media (max-width: 900px) {
+    .mv-quantum-horizontal-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.mv-sheet {
+    padding: 20px 22px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mv-sheet.is-old {
+    background: linear-gradient(180deg, #14110e 0%, #0e0c0a 100%);
+    border: 1px solid rgba(197, 185, 163, 0.24);
+}
+
+.mv-sheet.is-new {
+    background: linear-gradient(180deg, var(--mv-parchment) 0%, var(--mv-parchment-2) 100%);
+    border: 1px solid #cdb993;
+    color: var(--mv-ink);
+    box-shadow: inset 0 0 0 4px rgba(244, 236, 224, 0.55), inset 0 0 0 5px rgba(140, 106, 50, 0.24);
+}
+
+.mv-sheet-tag {
+    display: inline-block;
+    font-family: var(--mv-font-display);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--mv-ivory-soft);
+    margin-bottom: 4px;
+}
+
+.mv-sheet-tag.is-gold {
+    background: var(--mv-ink);
+    color: var(--mv-gold-bright);
+}
+
+.mv-sheet-head h5 {
+    margin: 0 0 2px;
+    font-family: var(--mv-font-display);
+    font-size: 1.04rem;
+    color: inherit;
+}
+
+.mv-sheet-head p {
+    margin: 0;
+    font-family: var(--mv-font-poetic);
+    font-style: italic;
+    font-size: 0.98rem;
+    opacity: 0.85;
+}
+
+.mv-q-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.mv-q-field label {
+    font-family: var(--mv-font-display);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.88;
+}
+
+/* ---------- 4 ZONES DE CROISSANCE ---------- */
+.mv-zones-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    margin: 10px 0 12px;
+}
+
+.mv-zone-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(140, 106, 50, 0.3);
+    background: rgba(255, 252, 245, 0.72);
+    color: var(--mv-ink-soft);
+    cursor: pointer;
+    font-family: var(--mv-font-display);
+    font-size: 0.7rem;
+    transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.mv-zone-pill span {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(140, 106, 50, 0.14);
+    color: var(--mv-gold-deep);
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.mv-zone-pill.is-active {
+    background: var(--mv-ink);
+    border-color: var(--mv-ink);
+    color: var(--mv-gold-bright);
+}
+
+.mv-zone-pill.is-active span {
+    background: var(--mv-gold);
+    color: #161108;
+}
+
+.mv-zone-panel {
+    padding: 14px 16px;
+    border-radius: 9px;
+    background: rgba(255, 252, 245, 0.86);
+    border: 1px solid rgba(140, 106, 50, 0.34);
+    border-left: 3.5px solid var(--mv-gold-deep);
+}
+
+.mv-zone-panel-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.mv-zone-panel-top h5 {
+    margin: 0;
+    font-family: var(--mv-font-display);
+    font-size: 1rem;
+    color: var(--mv-ink);
+}
+
+.mv-zone-badge {
+    font-family: var(--mv-font-display);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(140, 106, 50, 0.14);
+    color: var(--mv-gold-deep);
+    font-weight: 700;
+}
+
+.mv-zone-sum {
+    margin: 0 0 8px;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--mv-ink);
+}
+
+.mv-zone-list {
+    margin: 0 0 10px;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.96rem;
+    color: var(--mv-ink-soft);
+}
+
+.mv-zone-next {
+    padding: 8px 12px;
+    border-radius: 7px;
+    background: rgba(140, 106, 50, 0.1);
+    font-size: 0.96rem;
+    color: var(--mv-ink);
+}
+
+/* ---------- QUESTIONS D'INTROSPECTION (HORIZONTALES SUR PARCHEMIN) ---------- */
+.mv-qa-section {
+    padding: 24px 28px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, var(--mv-parchment) 0%, var(--mv-parchment-2) 100%);
+    border: 1px solid #cdb993;
+    box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.38),
+        inset 0 0 0 5px rgba(244, 236, 224, 0.6),
+        inset 0 0 0 6px rgba(140, 106, 50, 0.22);
+    color: var(--mv-ink);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.mv-qa-section.is-compact {
+    padding: 18px 20px;
+}
+
+.mv-qa-head .mv-widget-eyebrow {
+    color: var(--mv-gold-deep);
+}
+
+.mv-qa-head h3 {
+    margin: 0 0 4px;
+    font-family: var(--mv-font-display);
+    font-size: 1.24rem;
+    color: var(--mv-ink);
+}
+
+.mv-qa-head p {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--mv-ink-soft);
+}
+
+.mv-qa-horizontal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 14px;
+}
+
+.mv-qa-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mv-qa-card {
+    padding: 15px 17px;
+    border-radius: 10px;
+    background: rgba(255, 252, 245, 0.84);
+    border: 1px solid rgba(140, 106, 50, 0.28);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mv-qa-label {
+    font-family: var(--mv-font-display);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    color: var(--mv-gold-deep);
+}
+
+.mv-qa-prompt {
+    font-family: var(--mv-font-book);
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--mv-ink);
+}
+
+.mv-qa-foot {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 2px;
+}
+
+/* Champs de saisie */
+.mv-textarea,
+.mv-input {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid rgba(212, 179, 112, 0.28);
+    background: #0c0a08;
+    color: var(--mv-ivory);
+    padding: 9px 12px;
+    font-family: var(--mv-font-book);
+    font-size: 1rem;
+    line-height: 1.55;
+    resize: vertical;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.mv-textarea:focus,
+.mv-input:focus {
+    outline: none;
+    border-color: var(--mv-gold);
+}
+
+.mv-textarea.is-parchment-input,
+.mv-parchment-folio .mv-input {
+    background: #fffdf8;
+    border: 1px solid #cbb793;
+    color: var(--mv-ink);
+}
+
+.mv-textarea.is-parchment-input:focus,
+.mv-parchment-folio .mv-input:focus {
+    border-color: var(--mv-gold-deep);
+    background: #ffffff;
+}
+
+.mv-textarea::placeholder,
+.mv-input::placeholder {
+    color: #8a7e6a;
+    font-style: italic;
+}
+
+/* ---------- AFFIRMATIONS, RAPPELS & EXPORT ---------- */
+.mv-aff-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 10px 0 12px;
+}
+
+.mv-aff-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: rgba(255, 252, 245, 0.84);
+    border: 1px solid rgba(140, 106, 50, 0.28);
+    border-left: 3px solid var(--mv-gold-deep);
+    font-family: var(--mv-font-poetic);
+    font-style: italic;
+    font-size: 1.14rem;
+    color: var(--mv-ink);
+}
+
+.mv-aff-del {
+    border: none;
+    background: transparent;
+    color: var(--mv-ink-muted);
+    cursor: pointer;
+}
+
+.mv-aff-del:hover {
+    color: #a63429;
+}
+
+.mv-aff-add {
+    display: flex;
+    gap: 8px;
+}
+
+.mv-reminders-list {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 1.02rem;
+    line-height: 1.55;
+    color: var(--mv-ivory-soft);
+}
+
+.mv-reminders-list li::marker {
+    color: var(--mv-gold);
+    font-family: var(--mv-font-display);
+    font-weight: 700;
+}
+
+.mv-export-sanctuary {
+    margin: auto;
+    max-width: 720px;
+    padding: 36px 34px;
+    border-radius: 14px;
+    background:
+        radial-gradient(ellipse 72% 65% at 50% 0%, rgba(212, 179, 112, 0.16) 0%, transparent 74%),
+        linear-gradient(180deg, #16130e 0%, #0d0b08 100%);
+    border: 1px solid rgba(212, 179, 112, 0.48);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.mv-export-seal {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(212, 179, 112, 0.55);
+    color: var(--mv-gold-bright);
+    font-size: 1.2rem;
+    background: rgba(212, 179, 112, 0.1);
+}
+
+.mv-export-info h4 {
+    margin: 0 0 8px;
+    font-family: var(--mv-font-display);
+    font-size: 1.32rem;
+    color: #faf2e1;
+}
+
+.mv-export-info p {
+    margin: 0 auto;
+    max-width: 580px;
+    font-size: 1.06rem;
+    line-height: 1.62;
+    color: var(--mv-ivory-soft);
+}
+
+.mv-export-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 6px;
+}
+
+/* ---------- BOUTONS ---------- */
+.mv-btn {
+    border: 1px solid rgba(212, 179, 112, 0.3);
+    background: rgba(212, 179, 112, 0.08);
+    color: var(--mv-ivory);
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-family: var(--mv-font-display);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.mv-btn:hover {
+    background: rgba(212, 179, 112, 0.18);
+    border-color: var(--mv-gold-bright);
+    color: #ffffff;
+}
+
+.mv-btn-sm {
+    padding: 6px 13px;
+    font-size: 0.66rem;
+}
+
+.mv-btn-lg {
+    padding: 12px 24px;
+    font-size: 0.78rem;
+}
+
+.mv-btn-parchment {
+    border: 1px solid rgba(140, 106, 50, 0.45);
+    background: rgba(140, 106, 50, 0.1);
+    color: var(--mv-ink);
+}
+
+.mv-btn-parchment:hover {
+    background: var(--mv-ink);
+    border-color: var(--mv-ink);
+    color: var(--mv-gold-bright);
+}
+
+.mv-btn-gold {
+    border-color: #e6c684;
+    background: linear-gradient(135deg, #f2dfaf 0%, #c8a055 100%);
+    color: #171209;
+    font-weight: 700;
+}
+
+.mv-btn-gold:hover {
+    background: linear-gradient(135deg, #faecc7 0%, #d8b36a 100%);
+    color: #0e0b05;
+}
+
+.mv-btn.is-done {
+    border-color: rgba(212, 179, 112, 0.6);
+    background: rgba(212, 179, 112, 0.18);
+    color: var(--mv-gold-bright);
+}
+
+/* ---------- PORTAIL MODALES (PARCHEMIN SACRÉ) ---------- */
+.mv-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 99995;
+    background: rgba(7, 6, 5, 0.84);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.mv-modal-sheet.is-parchment-modal {
+    width: min(690px, 100%);
+    max-height: 86vh;
+    border-radius: 14px;
+    background: linear-gradient(180deg, var(--mv-parchment) 0%, var(--mv-parchment-2) 100%);
+    border: 1px solid #c9b288;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72), inset 0 0 0 5px rgba(244, 236, 224, 0.6), inset 0 0 0 6px rgba(140, 106, 50, 0.22);
+    color: var(--mv-ink);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.mv-modal-sheet.is-wide {
+    width: min(880px, 100%);
+}
+
+.mv-modal-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 20px 24px 14px;
+    border-bottom: 1px solid rgba(140, 106, 50, 0.25);
+}
+
+.mv-law-modal-id {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.mv-law-modal-emblem {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(140, 106, 50, 0.12);
+    border: 1px solid rgba(140, 106, 50, 0.36);
+    color: var(--mv-ink);
+    flex-shrink: 0;
+}
+
+.mv-modal-badge {
+    display: block;
+    font-family: var(--mv-font-display);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--mv-gold-deep);
+    margin-bottom: 4px;
+}
+
+.mv-modal-title {
+    margin: 0;
+    font-family: var(--mv-font-display);
+    font-size: 1.26rem;
+    color: var(--mv-ink);
+}
+
+.mv-close-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(140, 106, 50, 0.35);
+    background: rgba(140, 106, 50, 0.08);
+    color: var(--mv-ink);
+    cursor: pointer;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.mv-close-btn:hover {
+    background: var(--mv-ink);
+    color: var(--mv-gold-bright);
+}
+
+.mv-modal-body {
+    padding: 20px 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.mv-law-essence {
+    padding: 14px 18px;
+    border-radius: 10px;
+    background: rgba(140, 106, 50, 0.1);
+    border: 1px solid rgba(140, 106, 50, 0.32);
+    font-family: var(--mv-font-poetic);
+    font-style: italic;
+    font-size: 1.24rem;
+    line-height: 1.48;
+    color: var(--mv-ink);
+}
+
+.mv-exp-sec {
+    padding: 15px 18px;
+    border-radius: 10px;
+    background: rgba(255, 252, 245, 0.78);
+    border: 1px solid rgba(140, 106, 50, 0.22);
+}
+
+.mv-exp-sec.is-mission {
+    border-left: 3px solid var(--mv-gold-deep);
+    background: rgba(255, 251, 240, 0.95);
+}
+
+.mv-exp-sec h4 {
+    margin: 0 0 5px;
+    font-family: var(--mv-font-display);
+    font-size: 0.86rem;
+    letter-spacing: 0.06em;
+    color: var(--mv-gold-deep);
+}
+
+.mv-exp-sec p {
+    margin: 0;
+    font-family: var(--mv-font-book);
+    font-size: 1.08rem;
+    line-height: 1.7;
+    color: var(--mv-ink);
+}
+
+.mv-modal-intro {
+    margin: 0;
+    font-size: 1.04rem;
+    line-height: 1.6;
+    color: var(--mv-ink-soft);
+}
+
+.mv-keys24-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.mv-key24-chip {
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(140, 106, 50, 0.28);
+    background: rgba(255, 252, 245, 0.75);
+    color: var(--mv-ink);
+    cursor: pointer;
+}
+
+.mv-key24-chip:hover {
+    border-color: var(--mv-gold-deep);
+    background: #ffffff;
+}
+
+.mv-key24-chip.is-selected {
+    border-color: var(--mv-ink);
+    background: var(--mv-ink);
+    color: var(--mv-gold-bright);
+}
+
+.mv-key24-num {
+    font-family: var(--mv-font-display);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--mv-gold-deep);
+    flex-shrink: 0;
+}
+
+.mv-key24-chip.is-selected .mv-key24-num {
+    color: var(--mv-gold);
+}
+
+.mv-key24-text {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.94rem;
+    line-height: 1.3;
+}
+
+.mv-key24-text em {
+    font-style: italic;
+    font-size: 0.88rem;
+    opacity: 0.8;
+}
+
+.mv-modal-foot {
+    padding: 13px 24px;
+    border-top: 1px solid rgba(140, 106, 50, 0.25);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+}
+
+.mv-modal-foot.is-split {
+    justify-content: space-between;
+}
+
+.mv-foot-meta {
+    font-family: var(--mv-font-display);
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+    color: var(--mv-gold-deep);
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   PORTAIL D’ACCUEIL & PAGE DE GARDE DES 15 LOIS DE L’UNIVERS
+   ========================================================================== */
+.mv-dock-ico.is-welcome-active {
+    background: linear-gradient(135deg, #f2dfaf 0%, #c8a055 100%);
+    border-color: #f6e7c3;
+    color: #161108;
+    font-weight: 700;
+}
+
+.mv-dock-curpage.is-welcome-tag {
+    max-width: 310px;
+    color: var(--mv-gold-bright);
+    font-style: normal;
+    font-family: var(--mv-font-display);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+}
+
+.mv-welcome-portal-card {
+    margin: 0;
+    height: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #13100c 0%, #0b0a08 100%);
+    border: 1px solid rgba(212, 179, 112, 0.42);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+}
+
+.mv-welcome-img-wrap {
+    position: relative;
+    flex: 1 1 52%;
+    min-height: 210px;
+    overflow: hidden;
+    background: #080706;
+}
+
+.mv-welcome-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.mv-welcome-vignette {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10, 9, 8, 0.35) 0%, rgba(10, 9, 8, 0.05) 45%, rgba(11, 10, 8, 0.92) 100%);
+    pointer-events: none;
+}
+
+.mv-welcome-kicker {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(12, 10, 8, 0.82);
+    border: 1px solid rgba(212, 179, 112, 0.45);
+    font-family: var(--mv-font-display);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--mv-gold-bright);
+    white-space: nowrap;
+}
+
+.mv-welcome-hero-body {
+    padding: 18px 24px 22px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.mv-welcome-title {
+    margin: 0;
+    font-family: var(--mv-font-display);
+    font-size: clamp(1.24rem, 1.9vw, 1.66rem);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    line-height: 1.24;
+    color: #faf2e1;
+}
+
+.mv-welcome-lead {
+    margin: 0;
+    max-width: 520px;
+    font-family: var(--mv-font-book);
+    font-size: 1.05rem;
+    line-height: 1.58;
+    color: var(--mv-ivory-soft);
+}
+
+.mv-welcome-cta-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 4px;
+}
+
+.mv-parchment-folio.is-welcome-folio {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mv-welcome-phases {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 4px 0 6px;
+}
+
+.mv-phase-card {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(140, 106, 50, 0.34);
+    background: rgba(255, 252, 245, 0.82);
+    color: var(--mv-ink);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.mv-phase-card:hover {
+    border-color: var(--mv-gold-deep);
+    background: #ffffff;
+}
+
+.mv-phase-roman {
+    flex-shrink: 0;
+    min-width: 72px;
+    text-align: center;
+    padding: 5px 8px;
+    border-radius: 7px;
+    background: var(--mv-ink);
+    color: var(--mv-gold-bright);
+    font-family: var(--mv-font-display);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.mv-phase-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.mv-phase-body strong {
+    display: block;
+    font-family: var(--mv-font-display);
+    font-size: 0.82rem;
+    letter-spacing: 0.03em;
+    color: var(--mv-ink);
+    margin-bottom: 3px;
+}
+
+.mv-phase-body p {
+    margin: 0;
+    font-family: var(--mv-font-book);
+    font-size: 0.94rem;
+    line-height: 1.42;
+    color: var(--mv-ink-soft);
+}
+
+.mv-phase-go {
+    font-family: var(--mv-font-display);
+    font-size: 0.9rem;
+    color: var(--mv-gold-deep);
+    flex-shrink: 0;
+}
+
+.mv-welcome-pillars {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid rgba(140, 106, 50, 0.24);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 12px;
+    font-family: var(--mv-font-display);
+    font-size: 0.66rem;
+    letter-spacing: 0.05em;
+    color: var(--mv-gold-deep);
+}
+
+/* Page de garde des 15 Lois */
+.mv-art-img-frame.is-tall-cover {
+    aspect-ratio: 16 / 9.8;
+}
+
+.mv-cover-cta-box {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(140, 106, 50, 0.28);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.mv-cover-mini-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-family: var(--mv-font-display);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    color: var(--mv-gold-deep);
+}
+
+/* Planche Échelle des Vibrations de Hawkins (zéro recadrage, lisibilité optimale) */
+.mv-art-plate.is-chart-plate {
+    padding: 10px 10px 12px;
+}
+
+.mv-chart-img-wrap {
+    width: 100%;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid rgba(140, 106, 50, 0.35);
+}
+
+.mv-chart-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+.mv-chart-caption {
+    margin-top: 8px;
+    padding: 0 4px;
+    font-family: var(--mv-font-book);
+    font-size: 0.94rem;
+    line-height: 1.45;
+    color: var(--mv-ink-soft);
+    text-align: center;
+}
+
+.mv-chart-caption strong {
+    font-family: var(--mv-font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--mv-gold-deep);
+}
+
+/* ==========================================================================
+   MODE PLEIN ÉCRAN · ARCHIVE DÉCLASSIFIÉE À GAUCHE + TEXTE PLEINE LARGEUR À DROITE
+   (Zéro marge noire inutile · Schéma technique spirituel 100 % gauche · Texte bord à bord droite)
+   ========================================================================== */
+.mv-stage-viewport.is-full-dossier {
+    position: relative;
+    max-width: 100%;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    gap: 0;
+    grid-template-columns: 1fr;
+    align-items: stretch;
+}
+
+.mv-stage-viewport.is-full-dossier > .mv-side-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 14;
+    width: 34px;
+    height: 58px;
+    opacity: 0.3;
+    background: rgba(24, 19, 14, 0.74);
+    border-color: rgba(212, 179, 112, 0.45);
+    transition: opacity 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.mv-stage-viewport.is-full-dossier > .mv-side-arrow.is-prev {
+    left: 8px;
+}
+
+.mv-stage-viewport.is-full-dossier > .mv-side-arrow.is-next {
+    right: 14px;
+}
+
+.mv-stage-viewport.is-full-dossier > .mv-side-arrow:hover:not(:disabled) {
+    opacity: 0.96;
+    background: rgba(20, 16, 12, 0.95);
+    border-color: var(--mv-gold-bright);
+}
+
+.mv-spread.is-dual.is-full-dossier {
+    grid-template-columns: minmax(0, 44%) minmax(0, 56%);
+    gap: 0;
+    width: 100%;
+    height: 100%;
+}
+
+@media (max-width: 980px) {
+    .mv-spread.is-dual.is-full-dossier {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+    }
+    .mv-pane-left.is-dossier-only {
+        height: auto;
+        min-height: 460px;
+    }
+}
+
+/* MOITIÉ GAUCHE : 100 % SCHÉMA D'ARCHIVE DÉCLASSIFIÉE (AUCUN TITRE NI BOÎTE NOIRE) */
+.mv-pane-left.is-dossier-only {
+    padding: 0;
+    margin: 0;
+    gap: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse 88% 88% at 50% 50%, #f1eadb 0%, #e4d9c2 100%);
+    border-right: 1.5px solid #bfa982;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mv-dossier-full {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mv-dossier-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Planche Archive Hawkins + 5 Ondes (Bulle 4 Page 4) plein cadre gauche */
+.mv-dossier-chart-sheet {
+    width: 100%;
+    height: 100%;
+    padding: 18px 22px 14px;
+    background:
+        radial-gradient(ellipse 90% 90% at 50% 50%, #f3ecdd 0%, #e5dac3 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: #18130e;
+    border: 14px solid transparent;
+    box-shadow:
+        inset 0 0 0 1.4px #241e17,
+        inset 0 0 0 5px transparent,
+        inset 0 0 0 5.8px rgba(110, 93, 69, 0.45);
+}
+
+.mv-dcs-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1.1px solid #241e17;
+    font-family: 'Courier New', Consolas, monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #3d3428;
+}
+
+.mv-dcs-stamp {
+    padding: 2px 9px;
+    border: 1.3px solid #7a2a1e;
+    border-radius: 2px;
+    background: rgba(122, 42, 30, 0.06);
+    color: #7a2a1e;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    transform: rotate(-1.5deg);
+    flex-shrink: 0;
+}
+
+.mv-dcs-title {
+    margin: 0;
+    text-align: center;
+    font-family: var(--mv-font-display);
+    font-size: 0.96rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #18130e;
+}
+
+.mv-dcs-img-box {
+    margin: 0;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #f8f3e7;
+    border: 1px solid #241e17;
+    border-radius: 3px;
+    padding: 8px;
+}
+
+.mv-dcs-img-box .mv-chart-img {
+    max-height: 100%;
+    width: auto;
+    max-width: 100%;
+    min-height: 0;
+    flex: 1 1 auto;
+    object-fit: contain;
+    border-radius: 2px;
+}
+
+.mv-dcs-cap {
+    margin-top: 6px;
+    font-family: var(--mv-font-book);
+    font-size: 0.86rem;
+    line-height: 1.35;
+    color: #3d3428;
+    text-align: center;
+}
+
+.mv-dcs-cap strong {
+    font-family: 'Courier New', Consolas, monospace;
+    font-size: 0.74rem;
+    color: #7a2a1e;
+}
+
+.mv-dcs-waves {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.mv-dcs-foot {
+    padding-top: 6px;
+    border-top: 1px solid #241e17;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-family: 'Courier New', Consolas, monospace;
+    font-size: 0.66rem;
+    color: #4a3f31;
+}
+
+/* MOITIÉ DROITE : FEUILLET PARCHEMIN PLEINE LARGEUR JUSQU'AU BORD DROIT */
+.mv-pane-right.is-edge-parchment {
+    padding: 0;
+    margin: 0;
+    gap: 0;
+    background:
+        radial-gradient(ellipse 92% 32% at 50% 0%, #faf5ea 0%, transparent 72%),
+        linear-gradient(180deg, #f5efe2 0%, #ede3cf 100%);
+    color: var(--mv-ink);
+}
+
+.mv-inline-chapter-head {
+    padding: 22px 54px 16px 46px;
+    background: rgba(140, 106, 50, 0.065);
+    border-bottom: 1px solid rgba(140, 106, 50, 0.28);
+}
+
+.mv-ich-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--mv-font-display);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mv-gold-deep);
+    margin-bottom: 5px;
+}
+
+.mv-ich-done {
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(140, 106, 50, 0.16);
+    border: 1px solid rgba(140, 106, 50, 0.36);
+    color: #5c431b;
+    font-size: 0.6rem;
+}
+
+.mv-ich-title {
+    margin: 0 0 6px;
+    font-family: var(--mv-font-display);
+    font-size: clamp(1.16rem, 1.6vw, 1.48rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.26;
+    color: #1c1610;
+}
+
+.mv-ich-epigraph {
+    margin: 0;
+    font-family: var(--mv-font-poetic);
+    font-style: italic;
+    font-size: 1.12rem;
+    line-height: 1.42;
+    color: #5a4830;
+}
+
+.mv-pane-right.is-edge-parchment .mv-parchment-folio {
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+    padding: 32px 54px 38px 46px;
+    width: 100%;
+    max-width: 100%;
+}
+
+.mv-pane-right.is-edge-parchment .mv-folio-corner-orn {
+    top: 24px;
+    right: 36px;
+}
+
+.mv-pane-right.is-edge-parchment .mv-reading-heading {
+    font-size: clamp(1.26rem, 1.55vw, 1.5rem);
+    line-height: 1.3;
+    margin-bottom: 14px;
+}
+
+.mv-pane-right.is-edge-parchment .mv-reading-p {
+    font-size: 1.2rem;
+    line-height: 1.84;
+    margin-bottom: 16px;
+    color: #211b14;
+}
+
+.mv-edge-extra {
+    padding: 0 54px 36px 46px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Adaptation contraste des explorateurs & blocs complémentaires sur parchemin clair */
+.mv-pane-right.is-edge-parchment .mv-group-label {
+    color: var(--mv-gold-deep);
+}
+
+.mv-pane-right.is-edge-parchment .mv-explorer-card {
+    background: rgba(255, 252, 245, 0.85);
+    border: 1px solid rgba(140, 106, 50, 0.38);
+    color: var(--mv-ink);
+}
+
+.mv-pane-right.is-edge-parchment .mv-explorer-card:hover {
+    background: #ffffff;
+    border-color: #7a2a1e;
+}
+
+.mv-pane-right.is-edge-parchment .mv-explorer-card h4 {
+    color: #1c1610;
+}
+
+.mv-pane-right.is-edge-parchment .mv-explorer-card p {
+    color: #4a3f31;
+}
+
+.mv-pane-right.is-edge-parchment .mv-explorer-badge,
+.mv-pane-right.is-edge-parchment .mv-explorer-cta {
+    color: #7a2a1e;
+}
+
+.mv-pane-right.is-edge-parchment .mv-family-block {
+    background: rgba(255, 252, 245, 0.82);
+    border: 1px solid rgba(140, 106, 50, 0.34);
+}
+
+.mv-pane-right.is-edge-parchment .mv-family-head h4 {
+    color: #1c1610;
+}
+
+.mv-pane-right.is-edge-parchment .mv-family-head p {
+    color: #4a3f31;
+}
+
+.mv-pane-right.is-edge-parchment .mv-family-chip {
+    background: #efe6d5;
+    border: 1px solid rgba(140, 106, 50, 0.36);
+    color: #211b14;
+}
+
+.mv-pane-right.is-edge-parchment .mv-family-chip:hover {
+    background: #1c1610;
+    color: #f2dfaf;
+}
+
+.mv-pane-right.is-edge-parchment .mv-qa-section {
+    background: rgba(255, 252, 245, 0.86);
+    border: 1px solid rgba(140, 106, 50, 0.36);
+    color: var(--mv-ink);
+}
+
+.mv-pane-right.is-edge-parchment .mv-qa-head h3 {
+    color: #1c1610;
+}
+
+.mv-pane-right.is-edge-parchment .mv-qa-head p {
+    color: #4a3f31;
+}
+
+.mv-pane-right.is-edge-parchment .mv-qa-card {
+    background: #faf6ec;
+    border: 1px solid rgba(140, 106, 50, 0.3);
+}
+
+.mv-pane-right.is-edge-parchment .mv-qa-prompt {
+    color: #1c1610;
+}

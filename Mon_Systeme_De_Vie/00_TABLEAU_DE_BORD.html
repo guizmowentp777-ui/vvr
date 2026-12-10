@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>My Reality • Pilotage Haute Performance Bugatti Chiron Edition</title>
+
+    <!-- CONFIGURATION PWA ET INSTALLATION SUR PC -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#0051d5">
+    <link rel="icon" type="image/svg+xml" href="./icon.svg">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="My Reality">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./crm.css">
+    <link rel="stylesheet" href="./expenses.css">
+    <link rel="stylesheet" href="./sessions.css">
+    <link rel="stylesheet" href="./vault.css">
+    <link rel="stylesheet" href="./mission-vie.css">
+    <link rel="stylesheet" href="./chatbot.css">
+    <link rel="stylesheet" href="./mathias.css">
+    <link rel="stylesheet" href="./habit-tracker.css">
+    <link rel="stylesheet" href="./todo-jira.css">
+    <!-- MODULE PROJETS DE VIE & WORKFLOWS -->
+    <link rel="stylesheet" href="./projets/lp-kit.css">
+    <link rel="stylesheet" href="./projets/lp-agenda-view.css">
+    <link rel="stylesheet" href="./projets/lp-canvas.css">
+    <link rel="stylesheet" href="./projets/lp-inspector.css">
+    <link rel="stylesheet" href="./projets/lp-wizard.css">
+    <link rel="stylesheet" href="./projets/lp-shell.css">
+    <!-- ADAPTATION MOBILE VERTICALE & TACTILE (ACTIF UNIQUEMENT EN MODE MOBILE) -->
+    <link rel="stylesheet" href="./mobile-responsive.css">
+</head>
+
+<body>
+    <!-- TOILE D'ANIMATION SPIRITUELLE DE RÉUSSITE (PARTICULES BLANCHES COSMIQUES EN CONTINU) -->
+    <canvas id="spiritualParticlesCanvas"></canvas>
+
+    <!-- CURSEUR PRO SUR MESURE (BUGATTI CHIRON LUXURY HUD) -->
+    <div class="pro-cursor-dot" id="proCursorDot"></div>
+    <div class="pro-cursor-ring" id="proCursorRing"></div>
+
+    <div class="app-layout" id="appLayout">
+        <!-- COLONNE LATÉRALE GAUCHE (PLEINE HAUTEUR : DU HAUT DU HEADER JUSQU'EN BAS) -->
+        <aside class="sidebar-left" id="sidebarLeft">
+            <!-- EN-TÊTE MY REALITY (ALIGNÉ À 80PX AVEC LE HEADER) -->
+            <div class="sidebar-profile-header" onclick="openProfileModal()" title="My Reality - Profil & Pilotage">
+                <div class="fb-logo-container">
+                    <img src="logo/my_reality_logo_transparent.png" alt="My Reality" class="sidebar-brand-logo"
+                        decoding="async">
+                </div>
+            </div>
+
+            <!-- PANNEAU MATHIAS PLEINE COLONNE GAUCHE (OUVERT VIA ASSISTANT IA) -->
+            <div class="mth-sidebar-panel" id="mathiasSidebarPanel" aria-hidden="true"></div>
+
+            <!-- CORPS DE LA COLONNE FIREBASE -->
+            <div class="sidebar-body">
+                <!-- BOUTON PROFIL PILOTE (AU-DESSUS DE RECHERCHER UN PRODUIT) -->
+                <button class="btn-profile sidebar-profile-btn" id="btnProfile" onclick="openProfileModal()"
+                    title="Profil Pilote & Métriques Globales">
+                    <div class="profile-avatar-circle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg>
+                    </div>
+                    <div class="profile-meta-btn">
+                        <span class="profile-name-btn">Profil</span>
+                        <span class="profile-stats-indicator">Stats & Pilotage</span>
+                    </div>
+                </button>
+
+                <!-- RECHERCHER DES PRODUITS -->
+                <div class="fb-search-box" onclick="openProfileModal()" title="Rechercher des produits">
+                    <svg class="fb-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <span class="fb-search-placeholder">Rechercher des produits</span>
+                </div>
+
+                <!-- NAVIGATION PRINCIPALE (AVEC PILL ACTIF) -->
+                <div class="fb-nav-section">
+                    <div class="fb-nav-item active" id="fbNavCockpit" onclick="openProjectOverviewToday()"
+                        title="Vue d'ensemble du projet">
+                        <svg class="fb-nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+                        </svg>
+                        <span class="fb-nav-label">Vue d'ensemble du pr...</span>
+                    </div>
+                    <div class="fb-nav-item" id="fbNavSettings" onclick="openProjectSettingsPage('general')"
+                        title="Paramètres">
+                        <svg class="fb-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path
+                                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                            </path>
+                        </svg>
+                        <span class="fb-nav-label">Paramètres</span>
+                        <svg class="fb-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+
+                        <!-- MENU SURVOL PARAMÈTRES -->
+                        <div class="fb-settings-flyout" id="fbSettingsFlyout" onclick="event.stopPropagation()">
+                            <div class="fb-settings-flyout-item"
+                                onclick="openProjectSettingsPage('general'); event.stopPropagation();">Général</div>
+                            <div class="fb-settings-flyout-item"
+                                onclick="openProjectSettingsPage('ai'); event.stopPropagation();">Mathias (IA)</div>
+                            <div class="fb-settings-flyout-item"
+                                onclick="openProjectSettingsPage('account'); event.stopPropagation();">Compte My Reality
+                            </div>
+                            <div class="fb-settings-flyout-item"
+                                onclick="openProjectSettingsPage('privacy'); event.stopPropagation();">Confidentialité
+                                des données</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RACCOURCIS DE PROJET -->
+                <div class="fb-section-header">Raccourcis de projet</div>
+                <div class="fb-nav-section">
+                    <div class="fb-nav-item" id="fbNavLogiciel" onclick="launchSidebarProduct('CRM', openCrmPage)"
+                        title="Logiciel">
+                        <svg class="fb-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                        </svg>
+                        <span class="fb-nav-label">Logiciel</span>
+                        <svg class="fb-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+
+                        <!-- MENU SURVOL LOGICIEL -->
+                        <div class="fb-settings-flyout" id="fbLogicielFlyout" onclick="event.stopPropagation()">
+                            <div class="fb-settings-flyout-item"
+                                onclick="launchSidebarProduct('CRM', openCrmPage); event.stopPropagation();">CRM
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fb-nav-item" id="fbNavAiServices"
+                        onclick="toggleAiServicesDrawer('software')"
+                        aria-expanded="false" aria-controls="tab-ai-services"
+                        title="Ouvrir Outils dans la partie principale">
+                        <svg class="fb-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z">
+                            </path>
+                        </svg>
+                        <span class="fb-nav-label">Outils</span>
+                        <svg class="fb-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </div>
+                    <div class="fb-nav-item" id="fbNavGeneralTodo" onclick="toggleCalendarGeneralTodo()"
+                        aria-expanded="false" aria-controls="fbGeneralTodoDrawer"
+                        title="Ouvrir la To-Do Liste générale dans la colonne de gauche">
+                        <svg class="fb-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+                            <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+                            <path d="M9 12l2 2 4-4"></path>
+                            <line x1="9" y1="17" x2="15" y2="17"></line>
+                        </svg>
+                        <span class="fb-nav-label">To-Do Liste</span>
+                        <span class="fb-todo-badge" id="fbGeneralTodoBadge" style="display:none;">0</span>
+                        <svg class="fb-chevron-icon fb-todo-chevron" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="fb-divider"></div>
+
+                <!-- CATÉGORIES DE PRODUITS -->
+                <div class="fb-section-header">Catégories de produits</div>
+                <div class="fb-nav-section">
+                    <div class="fb-nav-item" id="fbNavProjects"
+                        onclick="launchSidebarProduct('Bases de données & Projets', function(){ switchTab('tab-projects'); })"
+                        title="Bases de données et stockage">
+                        <span class="fb-nav-label">Bases de données et st...</span>
+                        <svg class="fb-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </div>
+                    <div class="fb-nav-item" id="fbNavHabits"
+                        onclick="launchSidebarProduct('Sécurité', function(){ switchTab('tab-habits'); })"
+                        title="Sécurité">
+                        <span class="fb-nav-label">Sécurité</span>
+                        <svg class="fb-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </div>
+                    <div class="fb-nav-item" id="fbNavGallery"
+                        onclick="launchSidebarProduct('Stockage principal', function(){ switchTab('tab-gallery'); })"
+                        title="Stockage principal">
+                        <span class="fb-nav-label">Stockage principal</span>
+                        <svg class="fb-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </div>
+                    <div class="fb-nav-item" id="fbNavAnalytics"
+                        onclick="launchSidebarProduct('Analytics', function(){ switchTab('tab-analytics'); })"
+                        title="Analytics">
+                        <span class="fb-nav-label">Analytics</span>
+                        <svg class="fb-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </div>
+                    <div class="fb-nav-item" id="fbNavExpenses"
+                        onclick="launchSidebarProduct('Dépenses', openExpensesPage)" title="Suivi des Dépenses">
+                        <span class="fb-nav-label">Dépenses</span>
+                        <svg class="fb-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </div>
+                    <div class="fb-nav-item" id="fbNavSessions"
+                        onclick="launchSidebarProduct('Séances', openSessionsPage)" title="Suivi des Séances">
+                        <span class="fb-nav-label">Séances</span>
+                        <svg class="fb-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </div>
+                    <div class="fb-nav-item" id="fbNavPrograms"
+                        onclick="launchSidebarProduct('Programmes & Protocoles', function(){ if(window.DevPerso && DevPerso.openProgramsHub) DevPerso.openProgramsHub(); else switchTab('tab-programs'); })"
+                        title="Programmes & Protocoles Guidés">
+                        <span class="fb-nav-label">Programmes & Protocoles</span>
+                        <svg class="fb-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </div>
+                    <div class="fb-nav-item fb-nav-chatbot" id="fbNavChatbot"
+                        onclick="window.MathiasAI && window.MathiasAI.openSidebar()"
+                        title="Ouvrir Mathias (Assistant IA) dans la colonne de gauche">
+                        <svg class="cb-nav-spark" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" />
+                        </svg>
+                        <span class="fb-nav-label">Assistant IA</span>
+                        <span class="cb-status-dot" id="mathiasNavStatusDot" title="Statut Mathias IA"></span>
+                    </div>
+                </div>
+
+                <!-- MINI-CHAT CONTINU ÉPINGLABLE SOUS ANALYTICS -->
+                <div class="sidebar-chat-dock" id="sidebarChatDock"></div>
+
+                <!-- BALISES MASQUÉES POUR COMPATIBILITÉ JS -->
+                <div style="display:none;">
+                    <span id="sidebarProfileName">Mon Profil</span>
+                    <span id="sidebarBalance">Mois & Créneaux</span>
+                    <span id="sidebarHabits">-- / --</span>
+                    <span id="sidebarProjects">--</span>
+                </div>
+            </div>
+
+            <!-- PIED DE PAGE : PLAN SPARK & METTRE À NIVEAU (OUVRE MY REALITY · FOREST) & COLLAPSE -->
+            <div class="fb-sidebar-footer">
+                <div class="fb-plan-row" id="fbNavForest" onclick="openForestGame()"
+                    title="Ouvrir le jeu My Reality · Forest (Focus & Évolution des Plantes)">
+                    <div class="fb-plan-left">
+                        <div class="fb-plan-name" id="fbForestPlanTitle">: Spark</div>
+                        <div class="fb-plan-sub" id="fbForestPlanSub">Sans frais (0 $/...</div>
+                    </div>
+                    <div class="fb-plan-right">
+                        <div class="fb-upgrade-btn" id="fbForestUpgradeBtn">Mettre à niveau</div>
+                        <div class="fb-badge-nouveau" id="fbForestLiveBadge">NOUVEAU</div>
+                    </div>
+                </div>
+                <div class="fb-collapse-row">
+                    <button class="fb-collapse-btn" title="Réduire le panneau" onclick="openProfileModal()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                            style="width:16px; height:16px;">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- TIROIR TO-DO LISTE (GAUCHE → DROITE 0.5s · RECOUVRE COLONNE GAUCHE + MINI-CAL + COMPRESSE CASES À 70%) -->
+        <div class="fb-todo-drawer" id="fbGeneralTodoDrawer" aria-hidden="true">
+            <div class="fb-todo-drawer-inner">
+                <div class="gcal-general-todo-panel" id="gcalGeneralTodoPanel"></div>
+            </div>
+            <button type="button" class="todo-close-arrow-rail" onclick="closeCalendarGeneralTodo()"
+                title="Refermer la To-Do Liste vers la gauche" aria-label="Refermer la To-Do Liste">
+                <svg class="todo-close-arrow-svg" viewBox="0 0 28 220" preserveAspectRatio="none" fill="none"
+                    stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M 19 82 L 9 110 L 19 138" stroke-width="2.2" vector-effect="non-scaling-stroke"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- DASHBOARD PRINCIPAL (COMPRESSÉ VERS LA DROITE) -->
+        <div class="app-main-content">
+            <!-- BARRE PLEIN ÉCRAN DISCRÈTE (VISIBLE UNIQUEMENT EN MODE MODULE PLEIN ÉCRAN) -->
+            <div id="mrFullscreenBar" class="mr-fs-bar" aria-hidden="true">
+                <div class="mr-fs-left">
+                    <img src="logo/my_reality_logo_transparent.png" alt="My Reality" class="mr-fs-logo">
+                    <span class="mr-fs-sep" aria-hidden="true"></span>
+                    <span id="mrFullscreenModuleName" class="mr-fs-module">Module</span>
+                </div>
+                <button type="button" class="mr-fs-exit-btn" onclick="exitModuleFullscreen()"
+                    title="Revenir au tableau de bord My Reality (Échap)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                        stroke-linejoin="round" style="width:14px;height:14px;">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                    <span>Retour à My Reality</span>
+                </button>
+            </div>
+            <!-- BANDEAU SUPÉRIEUR VIDE (2 CM RÉSERVÉS POUR PLUS TARD) -->
+            <div id="topReservedBand" class="top-reserved-band" aria-hidden="true"></div>
+
+            <nav class="tabs-nav corp-agenda-nav" aria-label="Navigation principale de l'agenda">
+                <button class="tab-btn active" onclick="switchTab('tab-agenda')" data-tab-index="01">
+                    <span class="tab-label-row corp-tab-inner">
+                        <span class="corp-tab-emblem" aria-hidden="true">
+                            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="4.5" width="18" height="16.5" rx="2" />
+                                <line x1="3" y1="9.5" x2="21" y2="9.5" />
+                                <line x1="8" y1="2.5" x2="8" y2="6" />
+                                <line x1="16" y1="2.5" x2="16" y2="6" />
+                                <rect x="7" y="12.5" width="2.4" height="2.4" rx="0.4" fill="currentColor" stroke="none" />
+                                <rect x="10.8" y="12.5" width="2.4" height="2.4" rx="0.4" fill="currentColor" stroke="none" />
+                                <rect x="14.6" y="12.5" width="2.4" height="2.4" rx="0.4" fill="currentColor" stroke="none" />
+                                <rect x="7" y="16.2" width="2.4" height="2.4" rx="0.4" fill="currentColor" stroke="none" />
+                                <rect x="10.8" y="16.2" width="2.4" height="2.4" rx="0.4" fill="currentColor" stroke="none" />
+                            </svg>
+                        </span>
+                        <span class="corp-tab-meta">
+                            <span class="corp-tab-head">
+                                <span class="corp-tab-index">01</span>
+                                <span class="tab-label-text">Agenda</span>
+                            </span>
+                            <span class="corp-tab-sub">Calendrier &amp; Créneaux</span>
+                        </span>
+                    </span>
+                </button>
+                <button class="tab-btn" onclick="switchTab('tab-cockpit')" data-tab-index="02">
+                    <span class="tab-label-row corp-tab-inner">
+                        <span class="corp-tab-emblem" aria-hidden="true">
+                            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="9" />
+                                <path d="M12 7v5l3.2 2" />
+                                <line x1="12" y1="3" x2="12" y2="4.6" />
+                                <line x1="12" y1="19.4" x2="12" y2="21" />
+                                <line x1="3" y1="12" x2="4.6" y2="12" />
+                                <line x1="19.4" y1="12" x2="21" y2="12" />
+                            </svg>
+                        </span>
+                        <span class="corp-tab-meta">
+                            <span class="corp-tab-head">
+                                <span class="corp-tab-index">02</span>
+                                <span class="tab-label-text">Cockpit</span>
+                            </span>
+                            <span class="corp-tab-sub">Direction du Jour</span>
+                        </span>
+                    </span>
+                </button>
+                <button class="tab-btn" onclick="switchTab('tab-projects')" data-tab-index="03">
+                    <span class="tab-label-row corp-tab-inner">
+                        <span class="corp-tab-emblem" aria-hidden="true">
+                            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="4" width="6.5" height="4.8" rx="1" />
+                                <rect x="14.5" y="9.6" width="6.5" height="4.8" rx="1" />
+                                <rect x="14.5" y="16" width="6.5" height="4.8" rx="1" />
+                                <path d="M6.25 8.8v8.4a1.2 1.2 0 0 0 1.2 1.2h7.05" />
+                                <path d="M6.25 12h8.25" />
+                            </svg>
+                        </span>
+                        <span class="corp-tab-meta">
+                            <span class="corp-tab-head">
+                                <span class="corp-tab-index">03</span>
+                                <span class="tab-label-text">Projets &amp; Workflows</span>
+                            </span>
+                            <span class="corp-tab-sub">Portefeuille &amp; Plans</span>
+                        </span>
+                    </span>
+                </button>
+                <button class="tab-btn" onclick="switchTab('tab-notes')" data-tab-index="04">
+                    <span class="tab-label-row corp-tab-inner">
+                        <span class="corp-tab-emblem" aria-hidden="true">
+                            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 3.5h10.5L19.5 7.5v13a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 5 3.5z" />
+                                <polyline points="15 3.5 15 8 19.5 8" />
+                                <line x1="7.5" y1="12" x2="16" y2="12" />
+                                <line x1="7.5" y1="15.5" x2="16" y2="15.5" />
+                                <line x1="7.5" y1="19" x2="12.5" y2="19" />
+                            </svg>
+                        </span>
+                        <span class="corp-tab-meta">
+                            <span class="corp-tab-head">
+                                <span class="corp-tab-index">04</span>
+                                <span class="tab-label-text">Notes</span>
+                            </span>
+                            <span class="corp-tab-sub">Archives &amp; Dossiers</span>
+                        </span>
+                    </span>
+                </button>
+                <button class="tab-btn" onclick="switchTab('tab-devperso')" data-tab-index="05">
+                    <span class="tab-label-row corp-tab-inner">
+                        <span class="corp-tab-emblem" aria-hidden="true">
+                            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 3l7.5 3.2v5.3c0 4.7-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.8-7.5-9.5V6.2L12 3z" />
+                                <polyline points="8.8 12.2 11 14.4 15.5 9.8" />
+                            </svg>
+                        </span>
+                        <span class="corp-tab-meta">
+                            <span class="corp-tab-head">
+                                <span class="corp-tab-index">05</span>
+                                <span class="tab-label-text">Développement Pro</span>
+                            </span>
+                            <span class="corp-tab-sub">Maîtrise &amp; Discipline</span>
+                        </span>
+                    </span>
+                </button>
+            </nav>
+
+            <main>
+                <div id="tab-agenda" class="tab-content active">
+                    <div class="agenda-hero-card">
+                        <div class="gcal-window" id="gcalWindow">
+                            <!-- TOPBAR AGENDA DE RÉALITÉ -->
+                            <div class="gcal-topbar">
+                                <div class="gcal-topbar-left">
+                                    <button class="gcal-btn-today" onclick="setRealityDateToday()" title="Aujourd'hui">
+                                        Aujourd'hui
+                                    </button>
+                                    <div class="gcal-nav-arrows">
+                                        <button class="gcal-nav-btn" onclick="navigateGcal(-1)"
+                                            title="Précédent">◀</button>
+                                        <button class="gcal-nav-btn" onclick="navigateGcal(1)"
+                                            title="Suivant">▶</button>
+                                    </div>
+                                    <h2 class="gcal-month-heading" id="gcalMonthHeading">Novembre 2026</h2>
+                                </div>
+
+                                <div class="gcal-topbar-right">
+                                    <div class="gcal-view-selector">
+                                        <button class="gcal-view-btn" id="btnGcalDay"
+                                            onclick="setAgendaViewMode('day')">Jour</button>
+                                        <button class="gcal-view-btn" id="btnGcalWeek"
+                                            onclick="setAgendaViewMode('week')">Semaine</button>
+                                        <button class="gcal-view-btn active" id="btnGcalMonth"
+                                            onclick="setAgendaViewMode('month')">Mois</button>
+                                    </div>
+                                    <button class="btn btn-primary btn-sm" onclick="openAddScheduleModal()"
+                                        style="padding:4px 10px; font-size:0.75rem;">
+                                        <span>+ Créneau</span>
+                                    </button>
+                                    <button class="btn btn-sm" onclick="openAddVictoryModal()"
+                                        style="padding:4px 8px; font-size:0.75rem; border-color:#f59e0b; color:#f59e0b;">
+                                        <span>+ 🏆</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- BANDEAU CHRONO & ÉVOLUTION PLANTE LIÉ AU JEU FOREST (VISIBLE UNIQUEMENT SI SESSION ACTIVE) -->
+                            <div id="forestAgendaLiveBar" class="forest-agenda-live-bar" style="display:none;"></div>
+
+                            <!-- CORPS SPLIT : SIDEBAR GAUCHE (MINI-CALENDRIER / TO-DO GÉNÉRALE) + VUE PRINCIPALE -->
+                            <div class="gcal-body-split">
+                                <aside class="gcal-sidebar" id="gcalSidebar">
+                                    <div class="gcal-mini-box" id="gcalMiniCalendar"></div>
+                                </aside>
+                                <section class="gcal-main-pane" id="gcalViewContainer"></section>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3 : PROJETS DE VIE & WORKFLOWS -->
+                <div id="tab-cockpit" class="tab-content">
+                    <div class="cockpit-hero-card">
+                        <!-- BANNIÈRE D'ÉTAT DU COCKPIT EN HAUT -->
+                        <div class="ritual-badge-banner"
+                            style="display:flex; justify-content:space-between; align-items:center; padding:10px 24px; background:#18191c; border-bottom:1px solid #3c4043; gap:16px;">
+                            <!-- BALISES TECHNIQUES POUR COMPATIBILITÉ JS -->
+                            <span id="dateStatusIndicator" style="display:none;"></span>
+                            <span id="preparationStatusText" style="display:none;"></span>
+
+                            <!-- PHRASE MOTIVATION & EXPLICATION DU FLUX -->
+                            <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:0;">
+                                <span
+                                    style="font-size:1.1rem; line-height:1; filter:drop-shadow(0 0 4px var(--bugatti-cyan));">✨</span>
+                                <span style="font-size:0.88rem; font-weight:600; color:#e2e8f0; letter-spacing:0.2px;">
+                                    Programmez votre journée de demain, vos tâches du jour s'afficheront le lendemain
+                                    prêtes à être exécutées
+                                </span>
+                            </div>
+
+                            <!-- FLÈCHE VERS LA DROITE & BOUTON PROGRAMMER MA JOURNÉE DE DEMAIN -->
+                            <div style="display:flex; align-items:center; gap:14px; flex-shrink:0;">
+                                <!-- Jolie flèche vers la droite avec halo cyan -->
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                    style="color:var(--bugatti-cyan); filter:drop-shadow(0 0 8px rgba(0, 229, 255, 0.7)); transition:transform 0.2s ease;">
+                                    <line x1="4" y1="12" x2="20" y2="12"></line>
+                                    <polyline points="13 5 20 12 13 19"></polyline>
+                                </svg>
+
+                                <!-- Bouton planifier l'emploi du temps de demain -->
+                                <button class="btn btn-primary btn-sm" onclick="openEveningRitualModal()"
+                                    title="Planifier l'emploi du temps de demain"
+                                    style="font-weight:700; padding:6px 16px; font-size:0.82rem; box-shadow:0 0 15px rgba(0, 81, 213, 0.5); display:inline-flex; align-items:center; gap:6px;">
+                                    <span>🌙</span>
+                                    <span>Planifier l'emploi du temps de demain</span>
+                                </button>
+
+                                <!-- Bouton Date réelle -->
+                                <button class="btn btn-sm"
+                                    style="font-size:0.75rem; padding:4px 8px; color:var(--text-muted); background:transparent; border:1px solid #3c4043;"
+                                    onclick="resetSimulationDateToReal()"
+                                    title="Revenir à la date réelle d'aujourd'hui">
+                                    ↺ Date réelle
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- PARTIE CENTRALE : LES 2 COLONNES (VICTOIRES + NOTE STRATÉGIQUE) -->
+                        <div class="cockpit-unified-top" style="flex: 1; border-bottom: none; overflow-y: auto;">
+                            <!-- COLONNE GAUCHE : LES 3 VICTOIRES CAPITALES & CRÉNEAUX DU JOUR -->
+                            <div class="cockpit-pane-left" style="overflow-y: auto;">
+                                <div class="card-header">
+                                    <h2>
+                                        <svg class="section-icon-svg" viewBox="0 0 24 24">
+                                            <circle cx="12" cy="8" r="7" />
+                                            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
+                                        </svg>
+                                        <span>Top 3 Victoires du Jour</span>
+                                    </h2>
+                                    <span
+                                        style="font-size: 0.64rem; font-weight:600; color: var(--status-success); letter-spacing:0.5px; text-transform:uppercase; opacity:0.85;">
+                                        Exécution
+                                    </span>
+                                </div>
+                                <p class="cockpit-sub-caption">
+                                    Cochez chaque victoire accomplie aujourd'hui.
+                                </p>
+                                <div id="ruleOfThreeList"></div>
+
+                                <!-- SOUS-SECTION : CRÉNEAUX & EMPLOI DU TEMPS DU JOUR -->
+                                <div
+                                    style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.06);">
+                                    <div
+                                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px;">
+                                        <div style="display: flex; align-items: center; gap: 6px;">
+                                            <svg class="section-icon-svg" viewBox="0 0 24 24"
+                                                style="color: var(--bugatti-cyan); width: 14px; height: 14px;">
+                                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                                            </svg>
+                                            <span style="font-weight: 600; font-size: 0.82rem; color: #e2e8f0;">To-Do
+                                                Liste du Jour</span>
+                                        </div>
+                                        <div style="display: flex; align-items: center; gap: 6px;">
+                                            <span style="color: #64748b; font-size: 0.68rem;">Synchronisé</span>
+                                            <button class="btn btn-sm" onclick="sortTodayScheduleByPriority()"
+                                                title="Trier par priorité (P1 → P5)"
+                                                style="padding: 3px 8px; font-size: 0.68rem; border-radius: 6px;">⇅
+                                                Priorité</button>
+                                            <button class="btn btn-sm er-mini-new-btn" onclick="openAddScheduleModal()"
+                                                style="padding: 3px 10px; font-size: 0.70rem; border-radius: 6px;">+
+                                                New</button>
+                                        </div>
+                                    </div>
+                                    <div class="execution-cockpit">
+                                        <div class="schedule-grid" id="executionScheduleList"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- COLONNE DROITE : NOTE STRATÉGIQUE & DIRECTIVES DU JOUR -->
+                            <div class="cockpit-pane-right" style="overflow-y: auto;">
+                                <div class="card-header" style="margin-bottom:12px;">
+                                    <h2>
+                                        <svg class="section-icon-svg" viewBox="0 0 24 24"
+                                            style="color: var(--bugatti-cyan);">
+                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                            <polyline points="14 2 14 8 20 8" />
+                                            <line x1="16" y1="13" x2="8" y2="13" />
+                                            <line x1="16" y1="17" x2="8" y2="17" />
+                                            <polyline points="10 9 9 9 8 9" />
+                                        </svg>
+                                        <span>Note Stratégique & Directives du Jour</span>
+                                    </h2>
+                                    <span
+                                        style="font-size: 0.8rem; font-weight:700; color: var(--bugatti-cyan); letter-spacing:0.5px; text-transform:uppercase;">
+                                        Programmation J+1
+                                    </span>
+                                </div>
+                                <p style="color: var(--text-secondary); margin-bottom: 12px; font-size: 0.85rem;">
+                                    Note et consignes majeures définies lors de votre préparation de la veille.
+                                </p>
+                                <div id="dailyNoteDisplay" style="flex: 1; display: flex; flex-direction: column;">
+                                    <textarea id="dailyNoteTextarea" class="form-control"
+                                        style="flex: 1; min-height: 280px; width: 100%; resize: vertical; font-size: 0.92rem; line-height: 1.6; padding: 14px 16px; background: linear-gradient(180deg, #0b1220 0%, #070c17 100%); border: 1px solid #3c4043; border-radius: var(--radius-md); color: #f8fafc; font-family: inherit;"
+                                        placeholder="Aucune note programmée pour aujourd'hui. Rédigez votre note ou utilisez le rituel du soir pour programmer vos directives du lendemain..."
+                                        oninput="saveDailyNoteFromCockpit(this.value)"></textarea>
+                                    <div
+                                        style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px;">
+                                        <span id="dailyNoteSaveStatus"
+                                            style="font-size: 0.75rem; color: var(--text-muted); font-style: italic;">Enregistrement
+                                            automatique</span>
+                                        <button class="btn btn-sm" onclick="openEveningRitualModal()"
+                                            style="font-size: 0.78rem; padding: 3px 8px;">🌙 Programmer pour
+                                            demain</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2 : AGENDA DE RÉALITÉ (BLOC FIXE NON SCROLL) -->
+                <!-- TAB 3 : PROJETS DE VIE & WORKFLOWS (module LP : canvas n8n + stratégie + agenda) -->
+                <div id="tab-projects" class="tab-content">
+                    <div id="lpRoot" class="lp-root"></div>
+                </div>
+
+                <!-- TAB 4 : TRAQUEUR D'HABITUDES MAÎTRESSES -->
+                <div id="tab-habits" class="tab-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>
+                                <svg class="section-icon-svg" viewBox="0 0 24 24">
+                                    <path d="M21.5 2v6h-6" />
+                                    <path d="M21.34 15.57a10 10 0 1 1-.57-8.38l.73-.73" />
+                                    <path d="M9 12l2 2 4-4" />
+                                </svg>
+                                <span>Traqueur des Habitudes Maîtresses</span>
+                            </h2>
+                            <div style="display:flex; gap:10px;">
+                                <button class="btn btn-primary" onclick="openNewHabitModal()">+ Nouvelle
+                                    Habitude</button>
+                                <button class="btn" onclick="resetTodayHabits()">Réinitialiser le jour</button>
+                            </div>
+                        </div>
+                        <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 0.88rem;">
+                            La série (streak) est calculée rigoureusement sur le calendrier réel : une habitude
+                            accomplie
+                            aujourd'hui prolonge la série, un jour sauté la réinitialise.
+                        </p>
+                        <div style="overflow-x: auto;">
+                            <table class="habit-table">
+                                <thead>
+                                    <tr>
+                                        <th>Champ (Nom)</th>
+                                        <th>Habitude (Description)</th>
+                                        <th>Cible</th>
+                                        <th>Quotidien (Pilier)</th>
+                                        <th>Fait Aujourd'hui</th>
+                                        <th>Série Réelle</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="habitsBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 5 : NOTES ULTRA COMPLÈTES -->
+                <div id="tab-notes" class="tab-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="notes-header-title-group">
+                                <h2>
+                                    <svg class="section-icon-svg" viewBox="0 0 24 24">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                        <polyline points="14 2 14 8 20 8" />
+                                        <line x1="16" y1="13" x2="8" y2="13" />
+                                        <line x1="16" y1="17" x2="8" y2="17" />
+                                    </svg>
+                                    <span>Notes & Pages Libres</span>
+                                </h2>
+                                <button type="button" id="notesFullscreenBtn" class="notes-fullscreen-btn"
+                                    onclick="toggleNotesFullscreen()"
+                                    title="Passer les notes en plein écran (Échap pour quitter)"
+                                    aria-label="Passer les notes en plein écran" aria-pressed="false">
+                                    <svg class="notes-fs-icon notes-fs-icon-expand" viewBox="0 0 24 24"
+                                        aria-hidden="true">
+                                        <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+                                        <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+                                        <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+                                        <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+                                    </svg>
+                                    <svg class="notes-fs-icon notes-fs-icon-compress" viewBox="0 0 24 24"
+                                        aria-hidden="true">
+                                        <path d="M8 3v3a2 2 0 0 1-2 2H3" />
+                                        <path d="M21 8h-3a2 2 0 0 1-2-2V3" />
+                                        <path d="M3 16h3a2 2 0 0 1 2 2v3" />
+                                        <path d="M16 21v-3a2 2 0 0 1 2-2h3" />
+                                    </svg>
+                                    <span class="notes-fs-label">Plein écran</span>
+                                </button>
+                            </div>
+                            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                                <button type="button" class="mth-notes-ai-btn"
+                                    style="padding:7px 12px;font-size:0.78rem;"
+                                    onclick="window.MathiasStudio && window.MathiasStudio.openGoalSlicerModal()"
+                                    title="Découper un gros objectif en micro-étapes de 15-30 min dans tes créneaux libres et créer une nouvelle page Note">✂️
+                                    Découper un objectif</button>
+                                <button class="btn btn-primary" onclick="createNewNotePage()">+ Nouvelle Page</button>
+                                <button class="btn btn-sm" onclick="exportAllNotes()">📥 Exporter</button>
+                            </div>
+                        </div>
+
+                        <div class="notes-workspace-body" style="display:flex; gap:20px; min-height:500px;">
+                            <!-- PANNEAU LATÉRAL : ARBRE DES PAGES -->
+                            <div id="notesSidebar"
+                                style="width:260px; min-width:220px; background: linear-gradient(180deg, #0b1220 0%, #070c17 100%) !important; border: 1px solid #3c4043 !important; border-radius: var(--radius-md); padding: 14px; overflow-y:auto; max-height:600px; display:flex; flex-direction:column; gap:8px;">
+                                <div
+                                    style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                                    <span
+                                        style="font-size:0.82rem; font-weight:700; color:var(--bugatti-cyan); text-transform:uppercase; letter-spacing:0.5px;">📄
+                                        Mes Pages</span>
+                                    <span id="notesCount" style="font-size:0.72rem; color:var(--text-muted);">0
+                                        pages</span>
+                                </div>
+                                <input type="text" id="notesSearchInput" class="form-control"
+                                    style="font-size:0.8rem; padding:6px 10px; margin-bottom:6px; background:#121212 !important; border:1px solid #3c4043 !important; color:#ffffff !important;"
+                                    placeholder="🔍 Rechercher..." oninput="renderNotesSidebar()">
+                                <div id="notesPagesTree" style="display:flex; flex-direction:column; gap:4px;"></div>
+                            </div>
+
+                            <!-- ZONE D'ÉDITION PRINCIPALE -->
+                            <div class="notes-editor-column"
+                                style="flex:1; display:flex; flex-direction:column; gap:12px;">
+                                <!-- BARRE D'OUTILS D'ÉDITION -->
+                                <div id="notesToolbar"
+                                    style="background: #121212; border: 1px solid #3c4043; border-radius: var(--radius-sm); padding: 8px 14px; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                                    <button class="btn-icon" onclick="noteExecCmd('bold')"
+                                        title="Gras"><b>B</b></button>
+                                    <button class="btn-icon" onclick="noteExecCmd('italic')"
+                                        title="Italique"><i>I</i></button>
+                                    <button class="btn-icon" onclick="noteExecCmd('underline')"
+                                        title="Souligné"><u>U</u></button>
+                                    <button class="btn-icon" onclick="noteExecCmd('strikeThrough')"
+                                        title="Barré"><s>S</s></button>
+                                    <span
+                                        style="width:1px; height:20px; background:var(--border-subtle); margin:0 4px;"></span>
+                                    <select id="notesFontSize" class="form-control"
+                                        style="width:70px; font-size:0.75rem; padding:3px 6px;"
+                                        onchange="noteExecCmd('fontSize', this.value)">
+                                        <option value="2">12</option>
+                                        <option value="3" selected>14</option>
+                                        <option value="4">16</option>
+                                        <option value="5">20</option>
+                                        <option value="6">24</option>
+                                        <option value="7">36</option>
+                                    </select>
+                                    <input type="color" id="notesFontColor" value="#ffffff"
+                                        style="width:28px; height:28px; border:1px solid var(--border-subtle); border-radius:4px; cursor:pointer; background:transparent;"
+                                        onchange="noteExecCmd('foreColor', this.value)" title="Couleur du texte">
+                                    <input type="color" id="notesBgColor" value="#0a0e17"
+                                        style="width:28px; height:28px; border:1px solid var(--border-subtle); border-radius:4px; cursor:pointer; background:transparent;"
+                                        onchange="noteExecCmd('hiliteColor', this.value)" title="Surlignage">
+                                    <span
+                                        style="width:1px; height:20px; background:var(--border-subtle); margin:0 4px;"></span>
+                                    <button class="btn-icon" onclick="noteExecCmd('justifyLeft')"
+                                        title="Aligner à gauche">◁</button>
+                                    <button class="btn-icon" onclick="noteExecCmd('justifyCenter')"
+                                        title="Centrer">≡</button>
+                                    <button class="btn-icon" onclick="noteExecCmd('justifyRight')"
+                                        title="Aligner à droite">▷</button>
+                                    <span
+                                        style="width:1px; height:20px; background:var(--border-subtle); margin:0 4px;"></span>
+                                    <button class="btn-icon" onclick="noteExecCmd('insertUnorderedList')"
+                                        title="Liste à puces">•≡</button>
+                                    <button class="btn-icon" onclick="noteExecCmd('insertOrderedList')"
+                                        title="Liste numérotée">1.</button>
+                                    <button class="btn-icon" onclick="noteInsertHeading('h1')" title="Titre H1"
+                                        style="font-weight:900; font-size:0.85rem;">H1</button>
+                                    <button class="btn-icon" onclick="noteInsertHeading('h2')" title="Titre H2"
+                                        style="font-weight:800; font-size:0.8rem;">H2</button>
+                                    <button class="btn-icon" onclick="noteInsertHeading('h3')" title="Titre H3"
+                                        style="font-weight:700; font-size:0.75rem;">H3</button>
+                                    <span
+                                        style="width:1px; height:20px; background:var(--border-subtle); margin:0 4px;"></span>
+                                    <button class="btn-icon" onclick="noteInsertHR()" title="Séparateur"
+                                        style="font-size:0.9rem;">―</button>
+                                    <button class="btn-icon" onclick="noteInsertTable()"
+                                        title="Insérer un tableau">⊞</button>
+                                    <button class="btn-icon" onclick="noteInsertChecklist()"
+                                        title="Checklist">☑</button>
+                                    <button class="btn-icon" onclick="noteInsertCodeBlock()"
+                                        title="Bloc de code">&lt;/&gt;</button>
+                                    <button class="btn-icon" onclick="noteInsertCallout()"
+                                        title="Encart / Callout">💡</button>
+                                </div>
+
+                                <!-- TITRE DE LA PAGE -->
+                                <div id="notePageHeader" style="display:none;">
+                                    <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                                        <input type="text" id="notePageTitle" class="form-control"
+                                            style="flex:1; font-size:1.2rem; font-weight:800; padding:10px 14px; background:transparent; border:1px solid transparent; color:#ffffff;"
+                                            placeholder="Titre de la page..." oninput="updateNoteTitle()">
+                                        <select id="notePageFolder" class="form-control"
+                                            style="width:180px; font-size:0.82rem; padding:6px 10px;"
+                                            onchange="updateNoteFolder()">
+                                            <option value="">📄 Sans dossier</option>
+                                        </select>
+                                        <span id="notePageDate"
+                                            style="font-size:0.75rem; color:var(--text-muted);"></span>
+                                        <button class="btn btn-sm btn-danger" onclick="deleteCurrentNote()"
+                                            title="Supprimer cette page">🗑️ Supprimer</button>
+                                    </div>
+                                    <div style="display:flex; gap:8px; margin-top:6px; flex-wrap:wrap;">
+                                        <input type="text" id="notePageTags" class="form-control"
+                                            style="flex:1; font-size:0.8rem; padding:5px 10px;"
+                                            placeholder="Tags : projet, idée, important, note... (séparer par virgule)"
+                                            oninput="updateNoteTags()">
+                                    </div>
+                                </div>
+
+                                <!-- ÉDITEUR WYSIWYG -->
+                                <div id="noteEditor" contenteditable="true"
+                                    style="flex:1; min-height:400px; background: #f8f9fb; border: 1px solid #d0d5dd; border-radius: var(--radius-md); padding: 24px; color: #1e293b; font-size: 0.95rem; line-height: 1.7; outline:none; overflow-y:auto; display:none;"
+                                    oninput="autoSaveNote()">
+                                </div>
+
+                                <!-- PLACEHOLDER QUAND AUCUNE PAGE SÉLECTIONNÉE -->
+                                <div id="noteEditorPlaceholder"
+                                    style="flex:1; min-height:400px; background: #f4f5f8; border: 1px solid #d0d5dd; border-radius: var(--radius-md); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px;">
+                                    <svg style="width:54px; height:54px; stroke:#64748b; fill:none; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round;"
+                                        viewBox="0 0 24 24">
+                                        <path d="M12.5 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8l5 5v3" />
+                                        <polyline points="14 2 14 7 19 7" />
+                                        <line x1="7.5" y1="11.5" x2="12.5" y2="11.5" />
+                                        <line x1="7.5" y1="15.5" x2="10.5" y2="15.5" />
+                                        <path
+                                            d="M21.174 13.812a1.75 1.75 0 0 0-2.475-2.475l-5.73 5.73a2 2 0 0 0-.5.83l-.83 2.75a.5.5 0 0 0 .62.62l2.75-.83a2 2 0 0 0 .83-.5z" />
+                                        <line x1="17.2" y1="12.8" x2="19.7" y2="15.3" />
+                                    </svg>
+                                    <p style="color:#475569; font-size:0.95rem; font-weight:500; margin:0;">Sélectionnez
+                                        une page ou créez-en une nouvelle</p>
+                                    <button class="btn btn-primary" onclick="createNewNotePage()">+ Créer ma première
+                                        page</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ONGLET ANALYTICS (GOOGLE ANALYTICS DARK DASHBOARD) -->
+                <div id="tab-analytics" class="tab-content">
+                    <!-- Contenu dynamique généré par renderAnalyticsPage() -->
+                </div>
+
+                <!-- ONGLET GALERIE MÉDIAS (ALBUMS, IMAGES & VIDÉOS) -->
+                <div id="tab-gallery" class="tab-content">
+                    <!-- Contenu dynamique généré par renderGalleryPage() -->
+                </div>
+
+                <!-- ONGLET JEU VIDÉO : MY REALITY · FOREST (CONCENTRATION ISOMÉTRIQUE 100×100) -->
+                <div id="tab-forest" class="tab-content">
+                    <iframe id="forestGameIframe" class="forest-game-iframe" data-src="./forest_game.html"
+                        title="My Reality · Forest — Concentration Isométrique 100×100" allow="autoplay"></iframe>
+                </div>
+
+                <!-- ONGLET PARAMÈTRES DU PROJET (GÉNÉRAL, COMPTE MY REALITY, CONFIDENTIALITÉ) -->
+                <div id="tab-settings" class="tab-content">
+                    <!-- Contenu dynamique généré par renderProjectSettingsPage() -->
+                </div>
+
+                <!-- ONGLET SERVICES D'IA (OUTILS, INTÉGRATION D'OUTILS, ALERTES — TIROIR GAUCHE→DROITE 0.5s) -->
+                <div id="tab-ai-services" class="tab-content is-outils-drawer" aria-hidden="true">
+                    <!-- Contenu dynamique généré par renderAiServicesPage() -->
+                </div>
+
+                <!-- ONGLET ASSISTANT IA (CHATBOT OLLAMA LOCAL) -->
+                <div id="tab-chatbot" class="tab-content">
+                    <!-- Contenu dynamique généré par renderChatbotMainPage() -->
+                </div>
+                <div id="tab-devperso" class="tab-content">
+                    <div id="devPersoMount" style="height:100%;display:flex;flex-direction:column;"></div>
+                </div>
+                <div id="tab-programs" class="tab-content">
+                    <div id="devPersoProgramsMount" style="height:100%;display:flex;flex-direction:column;"></div>
+                </div>
+                <div id="tab-crm" class="tab-content">
+                    <div id="crmMount" style="height:100%;display:flex;flex-direction:column;"></div>
+                </div>
+                <div id="tab-expenses" class="tab-content">
+                    <div id="expensesMount" style="height:100%;display:flex;flex-direction:column;"></div>
+                </div>
+                <div id="tab-sessions" class="tab-content">
+                    <div id="sessionsMount" style="height:100%;display:flex;flex-direction:column;"></div>
+                </div>
+            </main>
+
+            <!-- MODAL CONFIGURATION & INSTALLATION OLLAMA LOCAL -->
+            <div class="modal-overlay" id="ollamaSetupModal"
+                onclick="if(event.target===this) closeModal('ollamaSetupModal')">
+                <div class="modal" style="max-width: 680px; width: 94%;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                        <h3 style="margin:0; display:flex; align-items:center; gap:8px;">
+                            <span>🦙 Ollama Local — Installation &amp; Modèles IA</span>
+                        </h3>
+                        <button type="button" class="btn-icon" onclick="closeModal('ollamaSetupModal')"
+                            title="Fermer">✕</button>
+                    </div>
+                    <div id="ollamaSetupModalBody"></div>
+                    <div style="display:flex; justify-content:flex-end; margin-top:14px;">
+                        <button type="button" class="btn btn-sm"
+                            onclick="closeModal('ollamaSetupModal')">Fermer</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODAL 0 : INSTALLATION SUR LE PC -->
+            <div class="modal-overlay" id="installModal">
+                <div class="modal" style="max-width: 580px;">
+                    <h3>📲 Installer Life OS sur votre PC</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; margin-bottom: 20px;">
+                        Vous pouvez exécuter et installer Life OS comme une <strong>véritable application de bureau
+                            Windows
+                            native</strong>, sans barre d'adresse et avec stockage 100% hors-ligne.
+                    </p>
+
+                    <div
+                        style="background: rgba(0, 81, 213, 0.1); border: 1px solid var(--bugatti-blue); border-radius: var(--radius-md); padding: 18px; margin-bottom: 16px;">
+                        <h4 style="color: var(--bugatti-cyan); font-size: 0.95rem; margin-bottom: 8px;">
+                            Option 1 : Installation automatique en 1 clic (Recommandée)
+                        </h4>
+                        <p
+                            style="color: var(--silver-metal); font-size: 0.85rem; line-height: 1.4; margin-bottom: 12px;">
+                            Double-cliquez sur le fichier <strong>INSTALLER_SUR_MON_PC.bat</strong> situé dans le
+                            dossier de
+                            l'application :
+                        </p>
+                        <div
+                            style="background:#080d17; padding:8px 12px; border-radius:6px; font-family:monospace; font-size:0.82rem; color:#38bdf8; border:1px solid var(--border-subtle);">
+                            Mon_Systeme_De_Vie\INSTALLER_SUR_MON_PC.bat
+                        </div>
+                        <p style="color: var(--text-secondary); font-size: 0.8rem; margin-top: 8px;">
+                            ✓ Crée automatiquement un raccourci officiel <em>"Life OS - Bugatti Chiron"</em> sur votre
+                            Bureau
+                            Windows.<br>
+                            ✓ Lance l'application en mode fenêtre dédiée haute performance.
+                        </p>
+                    </div>
+
+                    <div
+                        style="background: rgba(14, 22, 38, 0.7); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 18px; margin-bottom: 20px;">
+                        <h4 style="color: var(--silver-metal); font-size: 0.95rem; margin-bottom: 8px;">
+                            Option 2 : Installation via votre navigateur
+                        </h4>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem; line-height: 1.4;">
+                            Dans Microsoft Edge ou Google Chrome, cliquez sur l'icône <strong>"Installer cette
+                                application"</strong> dans le coin droit de la barre d'adresse, ou dans le menu
+                            (<strong>...</strong> &gt; Applications &gt; Installer cette application).
+                        </p>
+                    </div>
+
+                    <div style="display: flex; justify-content: flex-end; gap: 12px;">
+                        <button class="btn btn-primary" onclick="closeModal('installModal')">J'ai compris</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODAL 1 : RITUEL STRATÉGIQUE DU SOIR — STUDIO AGENDA & TO-DO J+1 -->
+            <div class="modal-overlay" id="eveningRitualModal">
+                <div class="modal evening-ritual-modal-rectangle er-studio-modal">
+                    <div class="er-top-rail" aria-hidden="true"></div>
+
+                    <!-- EN-TÊTE STATUAIRE AGENDA -->
+                    <div class="er-header">
+                        <div class="er-header-left">
+                            <div class="er-cal-tile" aria-hidden="true">
+                                <span class="er-cal-month" id="erCalMonth">J+1</span>
+                                <span class="er-cal-day" id="erCalDay">01</span>
+                            </div>
+                            <div class="er-title-wrap">
+                                <div class="er-kicker">PLANIFICATION EXÉCUTIVE · AGENDA &amp; TO-DO LISTE</div>
+                                <h3 class="er-main-title">Programmer ma Journée de Demain</h3>
+                                <span class="er-date-sub" id="erDateSubtitle">Structurez vos 3 victoires, vos priorités
+                                    et votre directive stratégique.</span>
+                            </div>
+                        </div>
+                        <div class="er-header-right">
+                            <span class="er-stat-pill" id="erVictoryStat">0/3 Victoires</span>
+                            <span class="er-stat-pill is-agenda" id="erTaskStat">0 tâche</span>
+                            <button type="button" class="er-close-btn" onclick="closeModal('eveningRitualModal')"
+                                title="Fermer" aria-label="Fermer">✕</button>
+                        </div>
+                    </div>
+
+                    <!-- CORPS 2 COLONNES ARCHITECTURALES -->
+                    <div class="er-grid">
+                        <!-- COLONNE GAUCHE : 01 VICTOIRES + 02 TO-DO LISTE & AGENDA -->
+                        <div class="er-col-left">
+                            <!-- 01 · LES 3 VICTOIRES CAPITALES -->
+                            <section class="er-card is-victories">
+                                <div class="er-card-head">
+                                    <div class="er-card-title-group">
+                                        <span class="er-step-num is-gold">01</span>
+                                        <div>
+                                            <h4 class="er-card-title">Les 3 Victoires Principales de Demain <span
+                                                    class="er-req">*</span></h4>
+                                        </div>
+                                    </div>
+                                    <span class="er-vic-progress" id="erVicBadge">0 / 3</span>
+                                </div>
+
+                                <div class="er-vic-list">
+                                    <div class="er-vic-row">
+                                        <span class="er-vic-num is-v1" title="Priorité absolue">1</span>
+                                        <div class="er-vic-input-wrap">
+                                            <label class="er-vic-label" for="ritVic1">Victoire N°1 · Priorité
+                                                absolue</label>
+                                            <input type="text" id="ritVic1" class="er-input"
+                                                oninput="updateRitualStats()"
+                                                placeholder="Ex : Finaliser la proposition client ou livrer le module clé">
+                                        </div>
+                                    </div>
+                                    <div class="er-vic-row">
+                                        <span class="er-vic-num is-v2" title="Avancée clé">2</span>
+                                        <div class="er-vic-input-wrap">
+                                            <label class="er-vic-label" for="ritVic2">Victoire N°2 · Avancée clé</label>
+                                            <input type="text" id="ritVic2" class="er-input"
+                                                oninput="updateRitualStats()"
+                                                placeholder="Ex : 1h de séance de sport ou prospection ciblée">
+                                        </div>
+                                    </div>
+                                    <div class="er-vic-row">
+                                        <span class="er-vic-num is-v3" title="Action décisive">3</span>
+                                        <div class="er-vic-input-wrap">
+                                            <label class="er-vic-label" for="ritVic3">Victoire N°3 · Organisation /
+                                                action décisive</label>
+                                            <input type="text" id="ritVic3" class="er-input"
+                                                oninput="updateRitualStats()"
+                                                placeholder="Ex : Clôturer la trésorerie et traiter les messages clés">
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- 02 · TO-DO LISTE & CRÉNEAUX PAR PRIORITÉ (5 PASTILLES) -->
+                            <section class="er-card is-todo">
+                                <div class="er-card-head is-todo-head">
+                                    <div class="er-card-title-group">
+                                        <span class="er-step-num is-blue">02</span>
+                                        <div>
+                                            <h4 class="er-card-title">To-Do Liste &amp; Agenda de Demain</h4>
+                                        </div>
+                                    </div>
+                                    <div class="er-todo-actions">
+                                        <button type="button" class="er-btn-sort"
+                                            onclick="sortRitualScheduleByPriority()"
+                                            title="Trier du plus urgent (Rouge) au bonus (Violet)">
+                                            ⇅ Priorité
+                                        </button>
+                                        <button type="button" class="er-btn-new" onclick="addRitualScheduleRow()">
+                                            + New
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- BARRE DES 5 PASTILLES DE PRIORITÉ (LÉGENDE & FILTRE RAPIDE) -->
+                                <div class="er-prio-strip" id="erPriorityFilterBar"></div>
+
+                                <!-- LISTE INTERACTIVE DES TÂCHES / CRÉNEAUX -->
+                                <div id="ritualScheduleContainer" class="er-todo-list"></div>
+                            </section>
+                        </div>
+
+                        <!-- COLONNE DROITE : 03 DIRECTIVES & BRIEFING STRATÉGIQUE -->
+                        <div class="er-col-right">
+                            <section class="er-card is-briefing">
+                                <div class="er-card-head">
+                                    <div class="er-card-title-group">
+                                        <span class="er-step-num is-violet">03</span>
+                                        <div>
+                                            <h4 class="er-card-title">Note &amp; Directives Stratégiques</h4>
+                                        </div>
+                                    </div>
+                                    <span class="er-note-counter" id="erNoteCounter">0 mot</span>
+                                </div>
+
+                                <p class="er-card-hint">
+                                    S’affichera directement demain dans votre Cockpit face à vos 3 victoires et votre
+                                    To-Do Liste du Jour.
+                                </p>
+
+                                <div class="er-note-chips">
+                                    <button type="button" class="er-note-chip"
+                                        onclick="insertRitualNotePrompt('🎯 CAP DU JOUR : ')">+ Cap du jour</button>
+                                    <button type="button" class="er-note-chip"
+                                        onclick="insertRitualNotePrompt('⚡ ÉTAT D’ESPRIT : ')">+ Mindset</button>
+                                    <button type="button" class="er-note-chip"
+                                        onclick="insertRitualNotePrompt('🛡️ DISTRACTION À BLOQUER : ')">+
+                                        Anti-distraction</button>
+                                </div>
+
+                                <textarea id="ritTomorrowNote" class="er-textarea" oninput="updateRitualStats()"
+                                    placeholder="Écrivez vos directives clés, votre cap de demain, les points de vigilance et vos rappels stratégiques..."></textarea>
+                            </section>
+                        </div>
+                    </div>
+
+                    <!-- BARRE D'ACTION STATUAIRE DU BAS -->
+                    <div class="er-footer">
+                        <div class="er-reminder-box">
+                            <span class="er-reminder-icon" aria-hidden="true">🔔</span>
+                            <div class="er-reminder-meta">
+                                <span class="er-reminder-label">Prochain rappel du soir</span>
+                                <span class="er-reminder-range">Entre 16h00 et 00h00</span>
+                            </div>
+                            <input type="time" id="ritReminderTime" class="er-time-picker" min="16:00" max="23:59"
+                                value="20:30" required>
+                        </div>
+
+                        <div class="er-footer-actions">
+                            <button type="button" class="er-btn-cancel"
+                                onclick="closeModal('eveningRitualModal')">Annuler</button>
+                            <button type="button" class="er-btn-submit" onclick="submitEveningRitual()">
+                                <span>Valider &amp; Programmer Demain</span>
+                                <span class="er-submit-arrow">→</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODAL 2 : CONFIGURATION DU RAPPEL / PARAMÈTRES -->
+            <div class="modal-overlay" id="settingsModal">
+                <div class="modal">
+                    <h3>⚙️ Configuration du Rappel Quotidien</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 18px;">
+                        Définissez l'heure à laquelle l'application vous rappellera chaque soir de préparer votre
+                        journée
+                        suivante.
+                    </p>
+                    <div class="form-group">
+                        <label>Heure de rappel de préparation (Entre 16:00 et 00:00) :</label>
+                        <input type="time" id="cfgReminderTime" class="form-control" min="16:00" max="23:59"
+                            value="20:30">
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="cfgNotificationCheck"
+                                style="margin-right:8px; accent-color:var(--bugatti-blue);">
+                            Activer les notifications du navigateur
+                        </label>
+                    </div>
+                    <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px;">
+                        <button class="btn" onclick="closeModal('settingsModal')">Fermer</button>
+                        <button class="btn btn-primary" onclick="saveSettings()">Enregistrer les paramètres</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODAL 3 : CRÉATION / MODIFICATION D'UN PROJET DE VIE (BLOC RECTANGLE SANS SCROLL) -->
+            <div class="modal-overlay" id="projectModal">
+                <div class="modal project-modal-rectangle">
+                    <!-- EN-TÊTE MODAL -->
+                    <div
+                        style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255, 255, 255, 0.08); padding-bottom:8px;">
+                        <h3 id="projectModalTitle"
+                            style="margin:0; font-size:1.15rem; color:#ffffff; font-weight:800; border:none; padding:0; display:flex; align-items:center; gap:8px;">
+                            🚀 Définir un Nouveau Projet de Vie
+                        </h3>
+                        <span
+                            style="font-size:0.78rem; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.5px;">Configuration
+                            Stratégique</span>
+                    </div>
+
+                    <input type="hidden" id="projObjective" value="">
+                    <input type="hidden" id="projVision" value="">
+                    <input type="hidden" id="projPillar" value="business">
+                    <input type="hidden" id="projEditId" value="">
+
+                    <!-- GRILLE 2 COLONNES ZÉRO SCROLL -->
+                    <div class="project-modal-grid">
+                        <!-- COLONNE GAUCHE : TITRE, DESCRIPTION, PRIORITÉ, DATE LIMITE -->
+                        <div class="project-modal-left">
+                            <div class="form-group" style="margin-bottom:0; gap:4px;">
+                                <label style="font-size:0.82rem; font-weight:700; color:var(--bugatti-cyan);">Titre du
+                                    Projet *</label>
+                                <input type="text" id="projTitle" class="form-control"
+                                    style="font-size:0.88rem; padding:7px 12px;"
+                                    placeholder="Ex: Devenir financièrement indépendant">
+                            </div>
+                            <div class="form-group" style="margin-bottom:0; gap:4px;">
+                                <label
+                                    style="font-size:0.82rem; font-weight:700; color:var(--text-secondary);">Description
+                                    Générale</label>
+                                <textarea id="projDescription" class="form-control" rows="3"
+                                    style="font-size:0.85rem; padding:7px 12px; resize:none;"
+                                    placeholder="Cadre et contexte du projet"></textarea>
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                                <div class="form-group" style="margin-bottom:0; gap:4px;">
+                                    <label
+                                        style="font-size:0.82rem; font-weight:700; color:var(--text-secondary);">Niveau
+                                        de Priorité</label>
+                                    <select id="projPriority" class="form-control"
+                                        style="font-size:0.84rem; padding:7px 10px;">
+                                        <option value="1">Priorité 1 (Critique & Urgente)</option>
+                                        <option value="2" selected>Priorité 2 (Majeure)</option>
+                                        <option value="3">Priorité 3 (Standard)</option>
+                                        <option value="4">Priorité 4 (Secondaire)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group" style="margin-bottom:0; gap:4px;">
+                                    <label style="font-size:0.82rem; font-weight:700; color:var(--text-secondary);">Date
+                                        Limite (Deadline)</label>
+                                    <input type="date" id="projDeadline" class="form-control"
+                                        style="font-size:0.84rem; padding:7px 10px;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- COLONNE DROITE : WORKFLOWS NÉCESSAIRES -->
+                        <div class="project-workflows-box">
+                            <div
+                                style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 8px;">
+                                <label
+                                    style="font-weight: 700; color:var(--bugatti-cyan); font-size:0.85rem; margin:0;">
+                                    Workflows nécessaires pour l'atteindre :
+                                </label>
+                                <button type="button" class="btn btn-sm" onclick="addWorkflowInputRow()"
+                                    style="padding:3px 8px; font-size:0.75rem;">+ Étape / Workflow</button>
+                            </div>
+                            <div id="projectWorkflowsInputList"></div>
+                        </div>
+                    </div>
+
+                    <!-- PIED DE MODAL : ACTIONS -->
+                    <div
+                        style="display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 10px; margin-top: 4px;">
+                        <button type="button" class="btn" onclick="closeModal('projectModal')">Annuler</button>
+                        <button type="button" class="btn btn-primary" onclick="saveProjectData()"
+                            style="padding: 7px 18px; font-weight: 700; box-shadow: 0 0 15px rgba(0, 81, 213, 0.4);">Enregistrer
+                            le Projet</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODAL 4 : CRÉATION / MODIFICATION D'UNE HABITUDE -->
+            <div class="modal-overlay" id="habitModal">
+                <div class="modal">
+                    <h3 id="habitModalTitle">🔁 Ajouter une Habitude Maîtresse</h3>
+                    <div class="form-group">
+                        <label>Champ (Nom de l'Habitude) *</label>
+                        <input type="text" id="habitName" class="form-control" placeholder="Ex: Sommeil Réparateur">
+                    </div>
+                    <div class="form-group">
+                        <label>Habitude (Description ou Intitulé) *</label>
+                        <input type="text" id="habitDescription" class="form-control"
+                            placeholder="Ex: Dormir 7h30+ par nuit sans écran avant le coucher">
+                    </div>
+                    <div class="form-group">
+                        <label>Cible Quotidienne *</label>
+                        <input type="text" id="habitTarget" class="form-control"
+                            placeholder="Ex: 7j / 7 ou 30 min / jour">
+                    </div>
+                    <div class="form-group">
+                        <label>Quotidien (Pilier de vie rattaché)</label>
+                        <select id="habitPillar" class="form-control"></select>
+                    </div>
+                    <input type="hidden" id="habitEditId" value="">
+                    <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+                        <button class="btn" onclick="closeModal('habitModal')">Annuler</button>
+                        <button class="btn btn-primary" onclick="saveHabitData()">Enregistrer l'Habitude</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODAL 5 : CRÉATION D'UNE NOUVELLE PAGE DE NOTE -->
+            <div class="modal-overlay" id="newNotePageModal"
+                style="display:none; align-items:center; justify-content:center;">
+                <div class="modal"
+                    style="max-width: 440px; background:#080d19; border:1px solid #3c4043; border-radius:var(--radius-md); padding:24px; box-shadow:0 12px 36px rgba(0,0,0,0.8);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+                        <h3
+                            style="margin:0; font-size:1.15rem; color:#ffffff; display:flex; align-items:center; gap:8px;">
+                            <span>📄 Nouvelle Page</span>
+                        </h3>
+                        <button class="btn-icon" onclick="closeModal('newNotePageModal')"
+                            style="font-size:1.2rem; color:var(--text-muted); cursor:pointer; background:none; border:none;">&times;</button>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom:16px;">
+                        <label
+                            style="font-size:0.82rem; font-weight:600; color:var(--silver-metal); margin-bottom:6px; display:block;">Nom
+                            de la page *</label>
+                        <input type="text" id="newNoteTitleInput" class="form-control" placeholder="Ex: Mon plan..."
+                            value="Mon plan"
+                            style="width:100%; font-size:0.92rem; padding:9px 12px; background:#121212 !important; border:1px solid #3c4043 !important; color:#ffffff !important; border-radius:6px;"
+                            onkeydown="if(event.key==='Enter'){confirmCreateNewNotePage();}">
+                    </div>
+
+                    <div class="form-group" style="margin-bottom:22px;">
+                        <label
+                            style="font-size:0.82rem; font-weight:600; color:var(--silver-metal); margin-bottom:6px; display:block;">Dossier
+                            de destination *</label>
+                        <select id="newNoteFolderSelect" class="form-control"
+                            style="width:100%; font-size:0.88rem; padding:8px 12px; background:#121212 !important; border:1px solid #3c4043 !important; color:#ffffff !important; border-radius:6px;">
+                            <option value="📋 Projets">📋 Projets</option>
+                            <option value="💡 Idées">💡 Idées</option>
+                            <option value="📌 Important">📌 Important</option>
+                            <option value="📝 Notes">📝 Notes</option>
+                        </select>
+                    </div>
+
+                    <div style="display:flex; justify-content:flex-end; gap:10px;">
+                        <button class="btn btn-sm" onclick="closeModal('newNotePageModal')"
+                            style="border:1px solid #3c4043; background:transparent; color:var(--text-secondary);">Annuler</button>
+                        <button class="btn btn-sm btn-primary" onclick="confirmCreateNewNotePage()">+ Créer la
+                            page</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODAL 6 : AJOUT D'UN CRÉNEAU DANS L'EMPLOI DU TEMPS -->
+            <div class="modal-overlay" id="scheduleModal">
+                <div class="modal">
+                    <h3>⏰ Ajouter un Créneau Opérationnel</h3>
+                    <div class="form-group">
+                        <label>Date du Créneau *</label>
+                        <input type="date" id="schedDate" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Horaire (Début - Fin) *</label>
+                        <input type="text" id="schedTime" class="form-control" placeholder="Ex: 09h00 - 11h30" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Titre de l'activité *</label>
+                        <input type="text" id="schedTitle" class="form-control"
+                            placeholder="Ex: 🔥 DEEP WORK 1 - Conception" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description / Détails</label>
+                        <input type="text" id="schedDesc" class="form-control"
+                            placeholder="Ex: Traiter la proposition client stratégique sans distraction">
+                    </div>
+                    <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+                        <button class="btn" onclick="closeModal('scheduleModal')">Annuler</button>
+                        <button class="btn btn-primary" onclick="saveNewScheduleItem()">Ajouter au planning</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODAL 6-BIS : AJOUT D'UN ÉVÉNEMENT AU JOUR CHOISI (AVEC PIÈCE JOINTE & NOTIFICATION VEILLE) -->
+            <div class="modal-overlay" id="addDayEventModal" style="display:none;">
+                <div class="modal"
+                    style="max-width: 520px; background: linear-gradient(180deg, #0d1527 0%, #070c17 100%); border: 1px solid rgba(0, 229, 255, 0.3); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 229, 255, 0.15);">
+                    <div
+                        style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:12px; margin-bottom:16px;">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <div
+                                style="width:34px; height:34px; border-radius:8px; background:linear-gradient(135deg, #0051d5, #002b7a); display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.2rem; font-weight:700; border:1px solid var(--bugatti-cyan);">
+                                +</div>
+                            <div>
+                                <h3 style="margin:0; font-size:1.1rem; color:#ffffff; font-weight:700;">Ajouter un
+                                    Événement</h3>
+                                <span id="addDayEvtDateBadge"
+                                    style="font-size:0.75rem; color:var(--bugatti-cyan); font-weight:600;">--</span>
+                            </div>
+                        </div>
+                        <button class="btn-icon" onclick="closeModal('addDayEventModal')">✕</button>
+                    </div>
+                    <input type="hidden" id="dayEvtDate">
+
+                    <div class="form-group" style="margin-bottom:12px;">
+                        <label
+                            style="font-size:0.8rem; font-weight:600; color:#e2e8f0; margin-bottom:4px; display:block;">Titre
+                            de l'événement *</label>
+                        <input type="text" id="dayEvtTitle" class="form-control"
+                            placeholder="Ex: 🔥 Réunion stratégique de direction" required>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-bottom:12px;">
+                        <div class="form-group" style="margin:0;">
+                            <label
+                                style="font-size:0.8rem; font-weight:600; color:#e2e8f0; margin-bottom:4px; display:block;">Heure
+                                de début *</label>
+                            <select id="dayEvtHour" class="form-control"
+                                style="background:#131c2e; color:#fff; border-color:#2a3854;"></select>
+                        </div>
+                        <div class="form-group" style="margin:0;">
+                            <label
+                                style="font-size:0.8rem; font-weight:600; color:#e2e8f0; margin-bottom:4px; display:block;">Heure
+                                de fin (optionnel)</label>
+                            <select id="dayEvtEndHour" class="form-control"
+                                style="background:#131c2e; color:#fff; border-color:#2a3854;"></select>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom:12px;">
+                        <label
+                            style="font-size:0.8rem; font-weight:600; color:#e2e8f0; margin-bottom:4px; display:block;">Description
+                            / Détails</label>
+                        <textarea id="dayEvtDesc" class="form-control" rows="2"
+                            placeholder="Objectifs, ordre du jour, directives stratégiques..."></textarea>
+                    </div>
+
+                    <!-- PIÈCE JOINTE -->
+                    <div class="form-group" style="margin-bottom:14px;">
+                        <label
+                            style="font-size:0.8rem; font-weight:600; color:#e2e8f0; margin-bottom:4px; display:block;">📎
+                            Pièce jointe</label>
+                        <div style="display:flex; gap:8px; align-items:center;">
+                            <input type="file" id="dayEvtFileInput" style="display:none;"
+                                onchange="handleDayEvtFileSelect(event)">
+                            <button type="button" class="btn btn-sm"
+                                onclick="document.getElementById('dayEvtFileInput').click()"
+                                style="background:rgba(255,255,255,0.06); border:1px solid #3c4043; color:#cbd5e1; font-size:0.78rem; display:flex; align-items:center; gap:6px;">
+                                <span>📎 Choisir un fichier</span>
+                            </button>
+                            <span id="dayEvtFileDisplay"
+                                style="font-size:0.75rem; color:#94a3b8; font-style:italic; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1;">Aucun
+                                fichier sélectionné</span>
+                            <button type="button" id="dayEvtFileClearBtn" onclick="clearDayEvtFile()"
+                                style="display:none; background:transparent; border:none; color:#f87171; cursor:pointer; font-size:0.8rem;"
+                                title="Supprimer le fichier">✕</button>
+                        </div>
+                    </div>
+
+                    <!-- NOTIFICATION LA VEILLE À "X" -->
+                    <div
+                        style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:10px 12px; margin-bottom:16px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <label
+                                style="margin:0; display:flex; align-items:center; gap:8px; cursor:pointer; font-size:0.82rem; font-weight:600; color:#ffffff;">
+                                <input type="checkbox" id="dayEvtNotifyEveCheck"
+                                    style="width:16px; height:16px; accent-color:var(--bugatti-cyan);"
+                                    onchange="toggleDayEvtNotifyEveTime(this.checked)">
+                                <span>🔔 Ajouter une notification la veille à "X"</span>
+                            </label>
+                            <span style="font-size:0.7rem; color:var(--bugatti-cyan); font-weight:700;">RAPPEL</span>
+                        </div>
+                        <div id="dayEvtNotifyEveTimeBox"
+                            style="display:none; margin-top:10px; align-items:center; gap:10px;">
+                            <span style="font-size:0.75rem; color:#94a3b8;">Heure du rappel la veille :</span>
+                            <input type="time" id="dayEvtNotifyEveTime" class="form-control" value="20:00"
+                                style="width:110px; padding:4px 8px; font-size:0.82rem; background:#131c2e; color:#fff; border-color:#2a3854;">
+                        </div>
+                    </div>
+
+                    <div
+                        style="display:flex; justify-content:flex-end; gap:10px; border-top:1px solid rgba(255,255,255,0.08); padding-top:14px;">
+                        <button class="btn btn-sm" onclick="closeModal('addDayEventModal')"
+                            style="background:transparent; border:1px solid #3c4043; color:#94a3b8;">Annuler</button>
+                        <button class="btn btn-sm btn-primary" onclick="confirmSaveDayEvent()"
+                            style="padding:6px 16px; font-weight:700;">Enregistrer</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODAL 8 : AJOUT D'UNE VICTOIRE POUR UNE DATE -->
+            <div class="modal-overlay" id="victoryModal">
+                <div class="modal" style="max-width: 480px;">
+                    <h3>🏆 Ajouter une Victoire</h3>
+                    <div class="form-group">
+                        <label>Date de la Victoire *</label>
+                        <input type="date" id="vicDate" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Intitulé de la Victoire *</label>
+                        <input type="text" id="vicText" class="form-control"
+                            placeholder="Ex: Finaliser l'offre client stratégique" required>
+                    </div>
+                    <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+                        <button class="btn" onclick="closeModal('victoryModal')">Annuler</button>
+                        <button class="btn btn-primary" onclick="saveNewVictoryItem()">Enregistrer la victoire</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODAL 7 : PROFIL PILOTE & MÉTRIQUES GLOBALES -->
+            <div class="modal-overlay" id="profileModal">
+                <div class="modal" style="max-width: 680px;">
+                    <div class="profile-header-modal">
+                        <div class="profile-avatar-large">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                <circle cx="12" cy="7" r="4" />
+                            </svg>
+                        </div>
+                        <div style="flex: 1;">
+                            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                                <h3 style="margin:0; font-size:1.25rem;">Pilote My Reality</h3>
+                                <span class="badge-pilot">Bugatti Chiron Cockpit</span>
+                            </div>
+                            <p style="color: var(--text-secondary); font-size: 0.88rem; margin: 4px 0 0 0;">
+                                Statistiques consolidées de votre performance et de votre équilibre de vie
+                            </p>
+                        </div>
+                    </div>
+
+                    <div style="margin: 20px 0 10px 0;">
+                        <h4
+                            style="font-size:0.75rem; text-transform:uppercase; letter-spacing:1px; color:var(--bugatti-cyan); margin-bottom:12px; font-weight:700;">
+                            📊 Vos Indicateurs Clés de Performance
+                        </h4>
+                        <div class="profile-stat-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <svg class="stat-icon-svg" viewBox="0 0 24 24">
+                                        <circle cx="12" cy="12" r="9" />
+                                        <circle cx="12" cy="12" r="4" />
+                                        <line x1="12" y1="3" x2="12" y2="21" />
+                                        <line x1="3" y1="12" x2="21" y2="12" />
+                                    </svg>
+                                </div>
+                                <div class="stat-info">
+                                    <h4>Équilibre Global (10 Piliers)</h4>
+                                    <div class="stat-value" id="statBalance">8.0 / 10</div>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <svg class="stat-icon-svg" viewBox="0 0 24 24">
+                                        <path
+                                            d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+                                    </svg>
+                                </div>
+                                <div class="stat-info">
+                                    <h4>Habitudes Réalisées Aujourd'hui</h4>
+                                    <div class="stat-value" id="statHabits">0 / 0</div>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <svg class="stat-icon-svg" viewBox="0 0 24 24">
+                                        <rect x="3" y="3" width="7" height="6" rx="1.5" />
+                                        <rect x="14" y="9" width="7" height="6" rx="1.5" />
+                                        <rect x="14" y="16" width="7" height="5" rx="1.5" />
+                                        <path d="M6.5 9v8a2 2 0 0 0 2 2h5.5" />
+                                    </svg>
+                                </div>
+                                <div class="stat-info">
+                                    <h4>Projets & Workflows Actifs</h4>
+                                    <div class="stat-value" id="statProjects">0 Projets</div>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <svg class="stat-icon-svg" viewBox="0 0 24 24">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                        <polyline points="14 2 14 8 20 8" />
+                                    </svg>
+                                </div>
+                                <div class="stat-info">
+                                    <h4>Pages & Notes Libres</h4>
+                                    <div class="stat-value" id="statSprintTime">0 Pages</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        style="background: rgba(0, 81, 213, 0.08); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 14px 18px; margin-top: 15px; display: flex; align-items: center; justify-content: space-between; flex-wrap:wrap; gap:10px;">
+                        <div>
+                            <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase;">Niveau de
+                                Pilotage</div>
+                            <div style="font-size:0.95rem; font-weight:700; color:var(--bugatti-cyan);">Mode Haute
+                                Performance • Bugatti Chiron</div>
+                        </div>
+                        <div style="text-align:right;">
+                            <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase;">
+                                Persistance Système</div>
+                            <div style="font-size:0.85rem; font-weight:600; color:var(--status-success);">● Stockage
+                                local actif & sécurisé</div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+                        <button class="btn btn-sm"
+                            style="border: 1px solid var(--bugatti-cyan); background: rgba(0, 102, 255, 0.2); color: var(--bugatti-cyan); font-weight:700;"
+                            onclick="closeModal('profileModal'); openEveningRitualModal();"
+                            title="Programmer vos 3 victoires et emploi du temps pour demain">
+                            🌙 Programmer demain (J+1)
+                        </button>
+                        <button class="btn btn-sm"
+                            style="border: 1px dashed var(--bugatti-cyan); background: rgba(0, 102, 255, 0.2); color: var(--bugatti-cyan); font-weight:700;"
+                            onclick="closeModal('profileModal'); simulateNextDay();"
+                            title="Simuler le passage au jour suivant">
+                            ⏩ Simuler le passage à demain
+                        </button>
+                        <button class="btn btn-primary" onclick="closeModal('profileModal')">Fermer</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODAL GALERIE 1 : AJOUTER UN MÉDIA (IMAGE OU VIDÉO) -->
+            <div class="modal-overlay" id="addMediaModal">
+                <div class="modal project-modal-rectangle" style="max-width: 680px;">
+                    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
+                        <h3 style="margin:0; font-size:1.2rem; display:flex; align-items:center; gap:8px;">
+                            <span>🖼️</span> Ajouter un Média au Stockage principal
+                        </h3>
+                        <button class="modal-close-btn" onclick="closeModal('addMediaModal')">✕</button>
+                    </div>
+                    <p style="color:var(--text-secondary); font-size:0.86rem; margin-bottom:16px;">
+                        Importez une image d'inspiration ou une vidéo (lien URL web, YouTube ou fichier local depuis
+                        votre PC).
+                    </p>
+
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:14px;">
+                        <div>
+                            <label
+                                style="display:block; font-size:0.8rem; color:#9aa0a6; margin-bottom:6px; font-weight:600;">Titre
+                                du média *</label>
+                            <input type="text" id="newMediaTitle" class="form-input"
+                                placeholder="Ex: Vision Bugatti Chiron 2027" style="width:100%; box-sizing:border-box;">
+                        </div>
+                        <div>
+                            <label
+                                style="display:block; font-size:0.8rem; color:#9aa0a6; margin-bottom:6px; font-weight:600;">Type
+                                de Média</label>
+                            <select id="newMediaType" class="form-input" style="width:100%; box-sizing:border-box;"
+                                onchange="handleMediaTypeChange()">
+                                <option value="image">📷 Image (Photo / Illustration)</option>
+                                <option value="video">🎥 Vidéo (MP4 / WebM / YouTube)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom:14px;">
+                        <label
+                            style="display:block; font-size:0.8rem; color:#9aa0a6; margin-bottom:6px; font-weight:600;">
+                            Source du Média (Lien URL Web ou YouTube)
+                        </label>
+                        <input type="text" id="newMediaUrl" class="form-input"
+                            placeholder="https://... (Lien image ou vidéo)"
+                            style="width:100%; box-sizing:border-box; margin-bottom:8px;">
+
+                        <div
+                            style="display:flex; align-items:center; gap:10px; background:rgba(255,255,255,0.03); border:1px dashed rgba(255,255,255,0.15); border-radius:6px; padding:10px 14px;">
+                            <span style="font-size:0.82rem; color:#8ab4f8; font-weight:500;">📁 Ou choisir un fichier
+                                sur votre PC :</span>
+                            <input type="file" id="newMediaLocalFile" accept="image/*,video/*"
+                                style="font-size:0.8rem; color:#9aa0a6;" onchange="handleMediaFileUpload(event)">
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:14px;">
+                        <div>
+                            <label
+                                style="display:block; font-size:0.8rem; color:#9aa0a6; margin-bottom:6px; font-weight:600;">Album
+                                de classement</label>
+                            <select id="newMediaAlbum" class="form-input" style="width:100%; box-sizing:border-box;">
+                                <!-- Options d'albums générées dynamiquement -->
+                            </select>
+                        </div>
+                        <div>
+                            <label
+                                style="display:block; font-size:0.8rem; color:#9aa0a6; margin-bottom:6px; font-weight:600;">Tags
+                                / Mots-clés (séparés par virgules)</label>
+                            <input type="text" id="newMediaTags" class="form-input" placeholder="vision, luxe, mindset"
+                                style="width:100%; box-sizing:border-box;">
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom:18px;">
+                        <label
+                            style="display:block; font-size:0.8rem; color:#9aa0a6; margin-bottom:6px; font-weight:600;">Description
+                            / Note d'inspiration</label>
+                        <textarea id="newMediaDesc" class="form-input" rows="2"
+                            placeholder="Pourquoi ce média est important pour votre système de vie..."
+                            style="width:100%; box-sizing:border-box; resize:none;"></textarea>
+                    </div>
+
+                    <div style="display:flex; justify-content:flex-end; gap:12px;">
+                        <button class="btn btn-secondary" onclick="closeModal('addMediaModal')">Annuler</button>
+                        <button class="btn btn-primary" onclick="saveNewMedia()">Enregistrer le Média</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODAL GALERIE 2 : NOUVEL ALBUM -->
+            <div class="modal-overlay" id="addAlbumModal">
+                <div class="modal project-modal-rectangle" style="max-width: 520px;">
+                    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
+                        <h3 style="margin:0; font-size:1.2rem; display:flex; align-items:center; gap:8px;">
+                            <span>📁</span> Créer un Nouvel Album
+                        </h3>
+                        <button class="modal-close-btn" onclick="closeModal('addAlbumModal')">✕</button>
+                    </div>
+
+                    <div style="margin-bottom:14px;">
+                        <label
+                            style="display:block; font-size:0.8rem; color:#9aa0a6; margin-bottom:6px; font-weight:600;">Nom
+                            de l'album *</label>
+                        <input type="text" id="newAlbumName" class="form-input"
+                            placeholder="Ex: Objectifs 2027 & Réussite" style="width:100%; box-sizing:border-box;">
+                    </div>
+
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px; margin-bottom:14px;">
+                        <div>
+                            <label
+                                style="display:block; font-size:0.8rem; color:#9aa0a6; margin-bottom:6px; font-weight:600;">Catégorie</label>
+                            <input type="text" id="newAlbumCategory" class="form-input"
+                                placeholder="Vision, Luxe, Sport..." style="width:100%; box-sizing:border-box;">
+                        </div>
+                        <div>
+                            <label
+                                style="display:block; font-size:0.8rem; color:#9aa0a6; margin-bottom:6px; font-weight:600;">Couverture
+                                (URL image)</label>
+                            <input type="text" id="newAlbumCover" class="form-input" placeholder="https://..."
+                                style="width:100%; box-sizing:border-box;">
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom:18px;">
+                        <label
+                            style="display:block; font-size:0.8rem; color:#9aa0a6; margin-bottom:6px; font-weight:600;">Description
+                            de l'album</label>
+                        <textarea id="newAlbumDesc" class="form-input" rows="2"
+                            placeholder="Objectif et portée de cette collection de médias..."
+                            style="width:100%; box-sizing:border-box; resize:none;"></textarea>
+                    </div>
+
+                    <div style="display:flex; justify-content:flex-end; gap:12px;">
+                        <button class="btn btn-secondary" onclick="closeModal('addAlbumModal')">Annuler</button>
+                        <button class="btn btn-primary" onclick="saveNewAlbum()">Créer l'Album</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODAL GALERIE 3 : LIGHTBOX VISIONNEUSE PLEIN ÉCRAN -->
+            <div class="gallery-lightbox-overlay" id="galleryLightboxModal"
+                onclick="handleLightboxBackdropClick(event)">
+                <button class="gallery-lightbox-close" onclick="closeGalleryLightbox()"
+                    title="Fermer (Échap)">✕</button>
+                <button class="gallery-lightbox-nav gallery-lightbox-prev" onclick="navigateGalleryLightbox(-1)"
+                    title="Précédent (Flèche gauche)">◀</button>
+                <button class="gallery-lightbox-nav gallery-lightbox-next" onclick="navigateGalleryLightbox(1)"
+                    title="Suivant (Flèche droite)">▶</button>
+
+                <div class="gallery-lightbox-content" id="galleryLightboxContent">
+                    <!-- Injecté dynamiquement (image ou vidéo) -->
+                </div>
+
+                <div class="gallery-lightbox-meta" id="galleryLightboxMeta">
+                    <!-- Titre, album et tags -->
+                </div>
+            </div>
+
+            <footer>
+                MY REALITY • BUGATTI CHIRON LUXURY EDITION • SYSTÈME INTÉGRAL DE PILOTAGE STRATÉGIQUE PERSONNEL SUR PC
+            </footer>
+        </div>
+    </div>
+
+    <!-- ÉCRAN DE CHARGEMENT MY REALITY (2 SECONDES) -->
+    <div id="mrLaunchSplash" class="mr-launch-splash" aria-hidden="true">
+        <div class="mr-splash-card">
+            <div class="mr-splash-logo-wrap">
+                <img src="logo/my_reality_logo_transparent.png" alt="My Reality" class="mr-splash-logo">
+            </div>
+            <div id="mrSplashTargetLabel" class="mr-splash-sub">Chargement de l’espace…</div>
+            <div class="mr-splash-bar-track">
+                <div id="mrSplashBarFill" class="mr-splash-bar-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./quotes.js"></script>
+    <script src="./todo-kanban.js"></script>
+    <script src="./app.js"></script>
+    <!-- MODULE PROJETS DE VIE & WORKFLOWS (ordre de chargement important) -->
+    <script src="./projets/lp-core.js"></script>
+    <script src="./projets/lp-kit.js"></script>
+    <script src="./projets/lp-templates.js"></script>
+    <script src="./projets/lp-engine.js"></script>
+    <script src="./projets/lp-agenda.js"></script>
+    <script src="./projets/lp-agenda-view.js"></script>
+    <script src="./projets/lp-canvas.js"></script>
+    <script src="./projets/lp-inspector.js"></script>
+    <script src="./projets/lp-wizard.js"></script>
+    <script src="./projets/lp-shell.js"></script>
+    <script src="./chatbot.js"></script>
+    <script src="./devperso-guide.js"></script>
+    <script src="./devperso-orga.js"></script>
+    <script src="./devperso-temps.js"></script>
+    <script src="./devperso-valeur.js"></script>
+    <script src="./devperso-emotions.js"></script>
+    <script src="./devperso-focus.js"></script>
+    <script src="./devperso-disciplines.js"></script>
+    <script src="./devperso-autonomie.js"></script>
+    <script src="./devperso-philo.js"></script>
+    <script src="./devperso-creation.js"></script>
+    <script src="./devperso-emotions.js"></script>
+    <script src="./devperso-focus.js"></script>
+    <script src="./devperso-disciplines.js"></script>
+    <script src="./devperso-autonomie.js"></script>
+    <script src="./devperso-philo.js"></script>
+    <script src="./devperso-creation.js"></script>
+    <script src="./devperso-audio-1j.js"></script>
+    <script src="./devperso-mission.js"></script>
+    <script src="./devperso-mission-art.js"></script>
+    <script src="./devperso-mission-ui.js"></script>
+    <script src="./habit-tracker.js"></script>
+    <script src="./devperso.js"></script>
+    <script src="./crm-packs.js"></script>
+    <script src="./crm.js"></script>
+    <script src="./expenses.js"></script>
+    <script src="./sessions.js"></script>
+    <script src="./vault-core.js"></script>
+    <script src="./vault-media.js"></script>
+    <script src="./vault-secure.js"></script>
+    <script src="./vault-data.js"></script>
+    <script src="./mathias-studio.js"></script>
+    <script src="./mathias.js"></script>
+    <!-- PONT MOBILE RESPONSIVE (INACTIF SUR PC) -->
+    <script src="./mobile-bridge.js"></script>
+</body>
+
+</html>
